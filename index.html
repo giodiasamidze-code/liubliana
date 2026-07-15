@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Nasičen, neodvisen popotniški vodnik po Ljubljani. Spoznajte mestne sisteme, znamenitosti, prevoze in kulinariko brez oglasov.">
+  <title>Zmajev Pot - Popotniški vodnik</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="home">
+
+  <!-- Navigation Header -->
+  <header>
+    <div class="container header-container">
+      <a href="index.html" class="logo">
+        <img src="images/logo.png" alt="Zmajev Pot logo" class="logo-img">
+      </a>
+
+      <button class="menu-toggle" aria-label="Toggle Navigation">☰</button>
+      
+      <nav>
+        <ul class="nav-links">
+          <li><a href="index.html" class="active" data-t="nav_home">Domov</a></li>
+          <li><a href="landmarks.html" data-t="nav_landmarks">Znamenitosti</a></li>
+          <li><a href="itineraries.html" data-t="nav_itineraries">Itinerarji</a></li>
+          <li><a href="getting-around.html" data-t="nav_getting_around">Prevoz</a></li>
+          <li><a href="practical.html" data-t="nav_practical">Praktično</a></li>
+          <li><a href="food-markets.html" data-t="nav_food_markets">Hrana & Življenje</a></li>
+          <li><a href="about.html" data-t="nav_about">O vodniku</a></li>
+        </ul>
+        <div class="lang-switcher">
+          <button class="lang-btn active" data-lang="sl">SL</button>
+          <button class="lang-btn" data-lang="en">EN</button>
+          <button class="lang-btn" data-lang="ka">KA</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container hero-content reveal">
+      <div class="hero-logo-container">
+        <img src="images/logo.png" alt="Zmajev Pot logo" class="hero-logo">
+      </div>
+      <h1 data-t="home_hero_title">Odkrijte Ljubljano kot domačin</h1>
+      <p data-t="home_hero_subtitle">Praktični vodnik po najbolj zeleni, pešcem prijazni prestolnici Evrope. Brez rezervacij, samo čista orientacija.</p>
+      <a href="#content-grid" class="btn-primary" data-t="home_hero_cta">Začnite raziskovati</a>
+    </div>
+  </section>
+
+  <!-- Welcome Introduction -->
+  <section class="welcome-section">
+    <div class="container reveal">
+      <div style="max-width: 800px; margin: 0 auto; text-align: center;">
+        <h2 data-t="home_welcome_title">Preprosto, očarljivo in povsem prehodno</h2>
+        <p data-t="home_welcome_text" style="font-size: 1.1rem; line-height: 1.7; color: #4e5552;">
+          Dobrodošli v Ljubljani, glavnem mestu Slovenije. Tukaj se zgodovina ne skriva v zaprtih muzejih, temveč teče vzdolž reke, se vije skozi tlakovane ulice in vas pozdravlja z mostov. To spletno mesto je zasnovano za samostojne popotnike, ki želijo mesto raziskati peš. Spoznajte mestne sisteme, navigacijo in kulturo brez nepotrebnih oglasov ali zapletenih rezervacijskih sistemov.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Woven Did You Know? Callout -->
+  <div class="container reveal">
+    <div class="dyk-callout">
+      <div class="dyk-header">
+        <svg viewBox="0 0 64 64">
+          <path d="M32 8 C22 18 12 24 4 28 C8 36 16 40 24 38 C22 46 16 52 8 56 C18 58 26 54 32 46 C38 54 46 58 56 56 C48 52 42 46 40 38 C48 40 56 36 60 28 C52 24 42 18 32 8 Z" />
+        </svg>
+        <span class="dyk-title-text" data-t="dyk_title">Ali ste vedeli?</span>
+      </div>
+      <h4 data-t="dyk_green_title">Zelena prestolnica Evrope</h4>
+      <p data-t="dyk_green_text">Ljubljana je leta 2016 prejela naziv Zelena prestolnica Evrope zaradi izjemnega napredka pri zapiranju centra za promet in urejanju zelenih površin.</p>
+    </div>
+  </div>
+
+  <!-- Content Navigation Grid -->
+  <section id="content-grid" style="background-color: #f3efe8; border-top: 1px solid var(--color-stone);">
+    <div class="container">
+      <h2 data-t="home_grid_title" class="reveal">Kaj vas zanima?</h2>
+      
+      <div class="features-grid">
+        <!-- Card 1 -->
+        <div class="feature-card reveal reveal-delay-1">
+          <div class="feature-icon-wrapper">
+            <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+          </div>
+          <h3 data-t="card_landmarks_title">Znamenitosti & Soseske</h3>
+          <p data-t="card_landmarks_desc">Raziščite 18 ključnih točk mesta, od ikoničnega Tromostovja do skrivnostnih rimskih ostankov Emone.</p>
+          <a href="landmarks.html" class="arrow-link"><span data-t="home_hero_cta">Začnite raziskovati</span> →</a>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="feature-card reveal reveal-delay-2">
+          <div class="feature-icon-wrapper">
+            <svg viewBox="0 0 24 24"><path d="M20.5 3h-17A1.5 1.5 0 0 0 2 4.5v15A1.5 1.5 0 0 0 3.5 21h17a1.5 1.5 0 0 0 1.5-1.5v-15A1.5 1.5 0 0 0 20.5 3zm-3.85 13H15v-1.3a.6.6 0 0 1 .6-.6h1a.6.6 0 0 0 .6-.6V12a2.6 2.6 0 0 0-2.6-2.6h-2.5v1.2a.6.6 0 0 1-.6.6h-1a.6.6 0 0 0-.6.6v1.3a2.6 2.6 0 0 0 2.6 2.6h1.2v1.3h-3.3v-1.3h1a.6.6 0 0 0 .6-.6V11a2.6 2.6 0 0 0-2.6-2.6H8.5V6H12v1.3a.6.6 0 0 1-.6.6h-1a.6.6 0 0 0-.6.6V11a2.6 2.6 0 0 0 2.6 2.6h2.5V12.3h-1.2v-1.3h3.3v1.3h-1a.6.6 0 0 0-.6.6v2.5a2.6 2.6 0 0 0 2.6 2.6h1.3V16z"/></svg>
+          </div>
+          <h3 data-t="card_itineraries_title">Predlagani itinerarji</h3>
+          <p data-t="card_itineraries_desc">Optimizirane poti za pol dneva, en dan ali cel vikend z vgrajenimi vizualnimi zemljevidi za pešce.</p>
+          <a href="itineraries.html" class="arrow-link"><span data-t="home_hero_cta">Začnite raziskovati</span> →</a>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="feature-card reveal reveal-delay-3">
+          <div class="feature-icon-wrapper">
+            <svg viewBox="0 0 24 24"><path d="M20 12h-3V4H7v8H4l8 8 8-8z"/></svg>
+          </div>
+          <h3 data-t="card_getting_around_title">Prevoz in orientacija</h3>
+          <p data-t="card_getting_around_desc">Kako delujejo mestni avtobusi, kje so območja za pešce in zakaj v mestu ne boste našli Uberja.</p>
+          <a href="getting-around.html" class="arrow-link"><span data-t="home_hero_cta">Začnite raziskovati</span> →</a>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="feature-card reveal reveal-delay-1">
+          <div class="feature-icon-wrapper">
+            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+          </div>
+          <h3 data-t="card_practical_title">Praktični nasveti</h3>
+          <p data-t="card_practical_desc">Nujne informacije o valuti, nujnih številkah, bontonu in kratek slovenski slovarček.</p>
+          <a href="practical.html" class="arrow-link"><span data-t="home_hero_cta">Začnite raziskovati</span> →</a>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="feature-card reveal reveal-delay-2">
+          <div class="feature-icon-wrapper">
+            <svg viewBox="0 0 24 24"><path d="M11 9H9V2H7v7H5V2H3v7c0 2.12 1.66 3.84 3.75 3.97V22h2.5v-8.03C11.34 12.84 13 11.12 13 9V2h-2v7zm4-3v5h3v11h2V2c-2.76 0-5 2.24-5 4z"/></svg>
+          </div>
+          <h3 data-t="card_food_title">Hrana, tržnice & življenje</h3>
+          <p data-t="card_food_desc">Spoznajte kulinarične vplive, mestne rituale na tržnici in kultni petkov kulinarični dogodek.</p>
+          <a href="food-markets.html" class="arrow-link"><span data-t="home_hero_cta">Začnite raziskovati</span> →</a>
+        </div>
+
+        <!-- Card 6 -->
+        <div class="feature-card reveal reveal-delay-3">
+          <div class="feature-icon-wrapper">
+            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+          </div>
+          <h3 data-t="card_about_title">O tem projektu</h3>
+          <p data-t="card_about_desc">Zakaj smo zgradili ta vodnik in kaj namenoma izključujemo, da ohranjamo vsebino svežo.</p>
+          <a href="about.html" class="arrow-link"><span data-t="home_hero_cta">Začnite raziskovati</span> →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="index.html">
+          <img src="images/logo.png" alt="Zmajev Pot logo" class="footer-logo-img">
+        </a>
+        <p data-t="footer_text">Nepodpisani, neodvisni popotniški vodnik po Ljubljani.</p>
+        <p data-t="footer_disclaimer" style="margin-top: 8px; font-size: 0.85rem; opacity: 0.7;">Brez oglaševanja, brez sledenja, brez zapletov. Zgrajeno za pešce.</p>
+      </div>
+      <div class="footer-links">
+        <ul>
+          <li><a href="index.html" data-t="nav_home">Domov</a></li>
+          <li><a href="landmarks.html" data-t="nav_landmarks">Znamenitosti</a></li>
+          <li><a href="itineraries.html" data-t="nav_itineraries">Itinerarji</a></li>
+        </ul>
+        <ul>
+          <li><a href="getting-around.html" data-t="nav_getting_around">Prevoz</a></li>
+          <li><a href="practical.html" data-t="nav_practical">Praktično</a></li>
+          <li><a href="about.html" data-t="nav_about">O vodniku</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p data-t="footer_copy">© 2026 Zmaj Ljubljana. Vse pravice pridržane.</p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="translations-sl.js"></script>
+  <script src="translations-en.js"></script>
+  <script src="translations-ka.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

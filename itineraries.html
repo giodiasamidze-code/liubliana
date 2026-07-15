@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Predlagani peš itinerarji po Ljubljani z interaktivnim zemljevidom. Načrtujte pol dneva, en dan ali cel vikend v mestu.">
+  <title>Itinerarji | Zmajev Pot</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body data-page="itineraries">
+
+  <!-- Navigation Header -->
+  <header>
+    <div class="container header-container">
+      <a href="index.html" class="logo">
+        <img src="images/logo.png" alt="Zmajev Pot logo" class="logo-img">
+      </a>
+
+      <button class="menu-toggle" aria-label="Toggle Navigation">☰</button>
+      
+      <nav>
+        <ul class="nav-links">
+          <li><a href="index.html" data-t="nav_home">Domov</a></li>
+          <li><a href="landmarks.html" data-t="nav_landmarks">Znamenitosti</a></li>
+          <li><a href="itineraries.html" class="active" data-t="nav_itineraries">Itinerarji</a></li>
+          <li><a href="getting-around.html" data-t="nav_getting_around">Prevoz</a></li>
+          <li><a href="practical.html" data-t="nav_practical">Praktično</a></li>
+          <li><a href="food-markets.html" data-t="nav_food_markets">Hrana & Življenje</a></li>
+          <li><a href="about.html" data-t="nav_about">O vodniku</a></li>
+        </ul>
+        <div class="lang-switcher">
+          <button class="lang-btn active" data-lang="sl">SL</button>
+          <button class="lang-btn" data-lang="en">EN</button>
+          <button class="lang-btn" data-lang="ka">KA</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container hero-content reveal">
+      <h1 data-t="itineraries_hero_title">Predlagani itinerarji za pešce</h1>
+      <p data-t="itineraries_hero_subtitle">Ljubljana je narejena za raziskovanje peš. Izberite pot glede na čas, ki ga imate na voljo.</p>
+    </div>
+  </section>
+
+  <!-- Itineraries Content & Map -->
+  <section>
+    <div class="container">
+      <div class="itinerary-layout">
+        
+        <!-- Details Column -->
+        <div class="reveal">
+          <span data-t="it_switch_route" style="font-family: var(--font-heading); font-weight: 700; display: block; margin-bottom: 12px; font-size: 0.9rem; color: var(--color-river); text-transform: uppercase;">Izberi pot:</span>
+          <div class="itinerary-selector">
+            <button class="it-select-btn active" data-route="1" data-t="nav_home">Pol dneva</button>
+            <button class="it-select-btn" data-route="2" data-t="nav_getting_around">1 dan</button>
+            <button class="it-select-btn" data-route="3" data-t="nav_practical">Konec tedna</button>
+          </div>
+
+          <!-- Route 1 (Half Day) -->
+          <div class="itinerary-details-card" id="details-route-1">
+            <h3 data-t="it_halfday_title" style="margin-bottom: 8px;">Pol dneva: Hitri utrip mesta</h3>
+            <div class="itinerary-meta">
+              <span class="meta-item"><span data-t="it_duration">Trajanje</span> <strong>~3-4 ure</strong></span>
+              <span class="meta-item"><span data-t="it_distance">Razdalja</span> <strong>~2.5 km</strong></span>
+              <span class="meta-item"><span data-t="it_focus">Fokus</span> <strong data-t="it_halfday_focus">Mostovi in trgi</strong></span>
+            </div>
+            <p data-t="it_halfday_desc" style="font-size: 1.05rem; color: #4e5552;">Popoln uvod za tiste, ki so v mestu le nekaj ur...</p>
+            <ul class="itinerary-route-steps" data-t="it_halfday_steps" data-t-html="true">
+              <li>1. Začnite na **Prešernovem trgu**...</li>
+              <li>2. Prečkajte **Tromostovje**...</li>
+              <li>3. Raziščite **Osrednjo tržnico**...</li>
+              <li>4. Zaključite krog pri **Zmajskem mostu**...</li>
+            </ul>
+          </div>
+
+          <!-- Route 2 (1-Day) -->
+          <div class="itinerary-details-card" id="details-route-2" style="display: none;">
+            <h3 data-t="it_oneday_title" style="margin-bottom: 8px;">1 dan: Grad, reka in razgledi</h3>
+            <div class="itinerary-meta">
+              <span class="meta-item"><span data-t="it_duration">Trajanje</span> <strong>~7-8 ur</strong></span>
+              <span class="meta-item"><span data-t="it_distance">Razdalja</span> <strong>~5.5 km</strong></span>
+              <span class="meta-item"><span data-t="it_focus">Fokus</span> <strong data-t="it_oneday_focus">Grad in nabrežja</strong></span>
+            </div>
+            <p data-t="it_oneday_desc" style="font-size: 1.05rem; color: #4e5552;">Najboljši način, da doživite vse glavne znamenitosti v enem dnevu...</p>
+            <ul class="itinerary-route-steps" data-t="it_oneday_steps" data-t-html="true">
+              <li>1. Sledite dopoldanskemu itinerarju...</li>
+              <li>2. Povzpnite se z vzpenjačo na grad...</li>
+              <li>3. Spustite se na Gornji trg...</li>
+              <li>4. Pijača na vrhu Nebotičnika ob sončnem zahodu...</li>
+            </ul>
+          </div>
+
+          <!-- Route 3 (Weekend) -->
+          <div class="itinerary-details-card" id="details-route-3" style="display: none;">
+            <h3 data-t="it_weekend_title" style="margin-bottom: 8px;">Konec tedna: Kultura, narava in alternativa</h3>
+            <div class="itinerary-meta">
+              <span class="meta-item"><span data-t="it_duration">Trajanje</span> <strong>2 dni</strong></span>
+              <span class="meta-item"><span data-t="it_distance">Razdalja</span> <strong>~10 km skupaj</strong></span>
+              <span class="meta-item"><span data-t="it_focus">Fokus</span> <strong data-t="it_weekend_focus">Kultura, parki in alternativa</strong></span>
+            </div>
+            <p data-t="it_weekend_desc" style="font-size: 1.05rem; color: #4e5552;">Dvodnevni raziskovalni krog, ki vas popelje izven strogega turističnega centra...</p>
+            <ul class="itinerary-route-steps" data-t="it_weekend_steps" data-t-html="true">
+              <li>1. Dan 1: Grajski grič, staro jedro in večer na Metelkovi...</li>
+              <li>2. Dan 2: Kongresni trg, Narodna galerija...</li>
+              <li>3. Preživite popoldne v parku Tivoli...</li>
+              <li>4. Rimsko obzidje Emone v soseski Mirje...</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Interactive Map Column -->
+        <div class="map-wrapper reveal reveal-delay-2">
+          <div class="map-title">
+            <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+            <span data-t="it_map_legend">Zemljevid poti</span>
+          </div>
+          
+          <div id="map" class="leaflet-map"></div>
+        </div>
+        
+      </div>
+    </div>
+  </section>
+
+  <!-- Woven Did You Know? Name Meaning -->
+  <div class="container reveal">
+    <div class="dyk-callout">
+      <div class="dyk-header">
+        <svg viewBox="0 0 64 64">
+          <path d="M32 8 C22 18 12 24 4 28 C8 36 16 40 24 38 C22 46 16 52 8 56 C18 58 26 54 32 46 C38 54 46 58 56 56 C48 52 42 46 40 38 C48 40 56 36 60 28 C52 24 42 18 32 8 Z" />
+        </svg>
+        <span class="dyk-title-text" data-t="dyk_title">Ali ste vedeli?</span>
+      </div>
+      <h4 data-t="dyk_name_title">Ljubljena Ljubljana</h4>
+      <p data-t="dyk_name_text">Ime mesta je po priljubljeni etimologiji povezano z besedo 'ljubljena' (tista, ki jo imamo radi). Ko boste obiskali mesto, boste hitro razumeli, zakaj.</p>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="index.html">
+          <img src="images/logo.png" alt="Zmajev Pot logo" class="footer-logo-img">
+        </a>
+        <p data-t="footer_text">Nepodpisani, neodvisni popotniški vodnik po Ljubljani.</p>
+        <p data-t="footer_disclaimer" style="margin-top: 8px; font-size: 0.85rem; opacity: 0.7;">Brez oglaševanja, brez sledenja, brez zapletov. Zgrajeno za pešce.</p>
+      </div>
+      <div class="footer-links">
+        <ul>
+          <li><a href="index.html" data-t="nav_home">Domov</a></li>
+          <li><a href="landmarks.html" data-t="nav_landmarks">Znamenitosti</a></li>
+          <li><a href="itineraries.html" data-t="nav_itineraries">Itinerarji</a></li>
+        </ul>
+        <ul>
+          <li><a href="getting-around.html" data-t="nav_getting_around">Prevoz</a></li>
+          <li><a href="practical.html" data-t="nav_practical">Praktično</a></li>
+          <li><a href="about.html" data-t="nav_about">O vodniku</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p data-t="footer_copy">© 2026 Zmajev Pot. Vse pravice pridržane.</p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="translations-sl.js"></script>
+  <script src="translations-en.js"></script>
+  <script src="translations-ka.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="O popotniškem vodniku Zmaj Ljubljana. Naše poslanstvo, neodvisnost in kaj namenoma izključujemo iz vsebine.">
+  <title>O vodniku | Zmajev Pot</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="about">
+
+  <!-- Navigation Header -->
+  <header>
+    <div class="container header-container">
+      <a href="index.html" class="logo">
+        <img src="images/logo.png" alt="Zmajev Pot logo" class="logo-img">
+      </a>
+
+      <button class="menu-toggle" aria-label="Toggle Navigation">☰</button>
+      
+      <nav>
+        <ul class="nav-links">
+          <li><a href="index.html" data-t="nav_home">Domov</a></li>
+          <li><a href="landmarks.html" data-t="nav_landmarks">Znamenitosti</a></li>
+          <li><a href="itineraries.html" data-t="nav_itineraries">Itinerarji</a></li>
+          <li><a href="getting-around.html" data-t="nav_getting_around">Prevoz</a></li>
+          <li><a href="practical.html" data-t="nav_practical">Praktično</a></li>
+          <li><a href="food-markets.html" data-t="nav_food_markets">Hrana & Življenje</a></li>
+          <li><a href="about.html" class="active" data-t="nav_about">O vodniku</a></li>
+        </ul>
+        <div class="lang-switcher">
+          <button class="lang-btn active" data-lang="sl">SL</button>
+          <button class="lang-btn" data-lang="en">EN</button>
+          <button class="lang-btn" data-lang="ka">KA</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container hero-content reveal">
+      <h1 data-t="about_hero_title">O popotniškem vodniku</h1>
+      <p data-t="about_hero_subtitle">Zakaj obstaja ta projekt in kako je zasnovan za popotnike.</p>
+    </div>
+  </section>
+
+  <!-- About Content -->
+  <section class="about-section">
+    <div class="container">
+      
+      <!-- Pull Quote -->
+      <div class="about-pullquote-container reveal">
+        <span class="quote-icon left">“</span>
+        <blockquote class="about-pullquote" data-t="about_pull_quote">
+          Naš cilj je preprost: ponuditi jasne, zanesljive in trajne informacije o tem, kako deluje Ljubljana.
+        </blockquote>
+        <span class="quote-icon right">”</span>
+      </div>
+
+      <!-- At a Glance Section -->
+      <div class="about-glance-section reveal">
+        <h2 class="glance-main-title" data-t="about_glance_title">Filozofija vodnika</h2>
+        <div class="about-glance-grid">
+          
+          <!-- Item 1: Walking-First -->
+          <div class="glance-card">
+            <div class="glance-icon">
+              <svg viewBox="0 0 24 24">
+                <path d="M13.5 5.5c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zM9.8 8.9L7 23h2.1l1.8-8 2.1 2v6h2v-7.5l-2.1-2 .6-3C15.6 11.7 18 13 18 13v-2c-1.3 0-3-1-3.6-2l-.9-1.9c-.4-.8-1.2-1.3-2.1-1.3-.3 0-.7.1-1 .2L4 9.1v4.9h2v-3.1l1.8-.7L9.8 8.9z" />
+              </svg>
+            </div>
+            <h3 data-t="about_glance_walk_title">Peš na prvem mestu</h3>
+            <p data-t="about_glance_walk_desc">Zasnovano za pešce in raziskovanje območij brez avtomobilov.</p>
+          </div>
+
+          <!-- Item 2: No Bookings & Ads -->
+          <div class="glance-card">
+            <div class="glance-icon">
+              <svg viewBox="0 0 24 24">
+                <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z" />
+              </svg>
+            </div>
+            <h3 data-t="about_glance_booking_title">Brez rezervacij in oglasov</h3>
+            <p data-t="about_glance_booking_desc">Čiste informacije brez komercialnih interesov ali povezav.</p>
+          </div>
+
+          <!-- Item 3: Three Languages -->
+          <div class="glance-card">
+            <div class="glance-icon">
+              <svg viewBox="0 0 24 24">
+                <path d="M12.87 15.07l-2.54-2.51.03-.03c1.74-1.94 2.98-4.17 3.71-6.53H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7l1.62-4.33L19.12 17h-3.24z" />
+              </svg>
+            </div>
+            <h3 data-t="about_glance_lang_title">Trije jeziki</h3>
+            <p data-t="about_glance_lang_desc">Popolnoma prilagojeno v slovenščino, angleščino in gruzinščino.</p>
+          </div>
+
+          <!-- Item 4: Evergreen Info -->
+          <div class="glance-card">
+            <div class="glance-icon">
+              <svg viewBox="0 0 24 24">
+                <path d="M6 2v6h.01L6 8.01 10 12l-4 4 .01.01H6v6h12v-6h-.01L18 15.99 14 12l4-3.99-.01-.01H18V2H6zm10 14.5V20H8v-3.5l4-4 4 4zm-4-5L8 7.5V4h8v3.5l-4 4z" />
+              </svg>
+            </div>
+            <h3 data-t="about_glance_evergreen_title">Trajna vsebina</h3>
+            <p data-t="about_glance_evergreen_desc">Osredotočeno na trajne znamenitosti in mestne sisteme.</p>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Main About Layout -->
+      <div class="about-layout">
+        
+        <!-- Mission card -->
+        <div class="about-card mission-card reveal">
+          <div class="dragon-watermark">
+            <svg viewBox="0 0 64 64">
+              <path d="M32 8 C22 18 12 24 4 28 C8 36 16 40 24 38 C22 46 16 52 8 56 C18 58 26 54 32 46 C38 54 46 58 56 56 C48 52 42 46 40 38 C48 40 56 36 60 28 C52 24 42 18 32 8 Z" />
+            </svg>
+          </div>
+          <h3 data-t="about_main_title">Iskren in neodvisen vodnik</h3>
+          <div class="about-text-content" data-t="about_main_text" data-t-html>
+            <p>Zmajev Pot je nastal kot odgovor na nasičene, komercialne popotniške portale. Naš cilj je preprost: ponuditi <span class="about-highlight">jasne, zanesljive in trajne informacije</span> o tem, kako deluje Ljubljana.</p>
+            <p>Namenoma <span class="about-highlight">ne ponujamo ocen restavracij, komercialnih oglasov ali zapletenih rezervacijskih sistemov</span>. Osredotočamo se na mestne sisteme, kulturo in orientacijo, kar vam omogoča, da si sami ustvarite svojo izkušnjo.</p>
+            <p>Ta vodnik bo <span class="about-highlight">vedno brezplačen in dostopen vsem</span>.</p>
+          </div>
+        </div>
+
+        <!-- Decorative Dragon Divider -->
+        <div class="about-divider reveal">
+          <span class="line"></span>
+          <svg viewBox="0 0 64 64">
+            <path d="M32 8 C22 18 12 24 4 28 C8 36 16 40 24 38 C22 46 16 52 8 56 C18 58 26 54 32 46 C38 54 46 58 56 56 C48 52 42 46 40 38 C48 40 56 36 60 28 C52 24 42 18 32 8 Z" />
+          </svg>
+          <span class="line"></span>
+        </div>
+
+        <!-- Scope / Exclude Card -->
+        <div class="about-card scope-card reveal">
+          <h3 data-t="about_scope_title">Kaj je zunaj našega dosega?</h3>
+          <div class="about-text-content" data-t="about_scope_text" data-t-html>
+            <p>Da bi ohranili vsebino trajno in točno, na tej strani <span class="about-highlight">ne boste našli: trenutnih cen vozovnic, voznih redov avtobusov v realnem času, ocen posameznih lokalov ali možnosti rezervacij</span>.</p>
+            <p>Za te podatke priporočamo uporabo <span class="about-highlight">uradnih spletnih strani ponudnikov in navigacijskih aplikacij</span>.</p>
+          </div>
+        </div>
+
+        <!-- Woven Did You Know? Name meaning -->
+        <div class="dyk-callout reveal" style="border-radius: var(--border-radius-md); border-left: none; border-top: 5px solid var(--color-clay);">
+          <div class="dyk-header">
+            <svg viewBox="0 0 64 64">
+              <path d="M32 8 C22 18 12 24 4 28 C8 36 16 40 24 38 C22 46 16 52 8 56 C18 58 26 54 32 46 C38 54 46 58 56 56 C48 52 42 46 40 38 C48 40 56 36 60 28 C52 24 42 18 32 8 Z" />
+            </svg>
+            <span class="dyk-title-text" data-t="dyk_title">Ali ste vedeli?</span>
+          </div>
+          <h4 data-t="dyk_name_title">Ljubljena Ljubljana</h4>
+          <p data-t="dyk_name_text">Ime mesta je po priljubljeni etimologiji povezano z besedo 'ljubljena' (tista, ki jo imamo radi). Ko boste obiskali mesto, boste hitro razumeli, zakaj.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="index.html">
+          <img src="images/logo.png" alt="Zmajev Pot logo" class="footer-logo-img">
+        </a>
+        <p data-t="footer_text">Nepodpisani, neodvisni popotniški vodnik po Ljubljani.</p>
+        <p data-t="footer_disclaimer" style="margin-top: 8px; font-size: 0.85rem; opacity: 0.7;">Brez oglaševanja, brez sledenja, brez zapletov. Zgrajeno za pešce.</p>
+      </div>
+      <div class="footer-links">
+        <ul>
+          <li><a href="index.html" data-t="nav_home">Domov</a></li>
+          <li><a href="landmarks.html" data-t="nav_landmarks">Znamenitosti</a></li>
+          <li><a href="itineraries.html" data-t="nav_itineraries">Itinerarji</a></li>
+        </ul>
+        <ul>
+          <li><a href="getting-around.html" data-t="nav_getting_around">Prevoz</a></li>
+          <li><a href="practical.html" data-t="nav_practical">Praktično</a></li>
+          <li><a href="about.html" data-t="nav_about">O vodniku</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p data-t="footer_copy">© 2026 Zmajev Pot. Vse pravice pridržane.</p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="translations-sl.js"></script>
+  <script src="translations-en.js"></script>
+  <script src="translations-ka.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

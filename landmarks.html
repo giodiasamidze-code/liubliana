@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Raziščite 18 zgodovinskih in kulturnih znamenitosti Ljubljane. Originalni opisi, kulturni pomen in navodila za pot peš.">
+  <title>Znamenitosti | Zmajev Pot</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="landmarks">
+
+  <!-- Navigation Header -->
+  <header>
+    <div class="container header-container">
+      <a href="index.html" class="logo">
+        <img src="images/logo.png" alt="Zmajev Pot logo" class="logo-img">
+      </a>
+
+      <button class="menu-toggle" aria-label="Toggle Navigation">☰</button>
+      
+      <nav>
+        <ul class="nav-links">
+          <li><a href="index.html" data-t="nav_home">Domov</a></li>
+          <li><a href="landmarks.html" class="active" data-t="nav_landmarks">Znamenitosti</a></li>
+          <li><a href="itineraries.html" data-t="nav_itineraries">Itinerarji</a></li>
+          <li><a href="getting-around.html" data-t="nav_getting_around">Prevoz</a></li>
+          <li><a href="practical.html" data-t="nav_practical">Praktično</a></li>
+          <li><a href="food-markets.html" data-t="nav_food_markets">Hrana & Življenje</a></li>
+          <li><a href="about.html" data-t="nav_about">O vodniku</a></li>
+        </ul>
+        <div class="lang-switcher">
+          <button class="lang-btn active" data-lang="sl">SL</button>
+          <button class="lang-btn" data-lang="en">EN</button>
+          <button class="lang-btn" data-lang="ka">KA</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container hero-content reveal">
+      <h1 data-t="landmarks_hero_title">Mestne znamenitosti & soseske</h1>
+      <p data-t="landmarks_hero_subtitle">Raziščite zgodovino, kulturo in arhitekturo Ljubljane skozi 18 ključnih lokacij. Brez ocen, brez oglasov, samo dejstva.</p>
+    </div>
+  </section>
+
+  <!-- Landmarks Listing -->
+  <section>
+    <div class="container">
+      <div class="landmarks-grid">
+        
+        <!-- Landmark 1: Preseren Square -->
+        <div class="landmark-card reveal">
+          <div class="landmark-image-wrapper">
+            <img src="images/preseren-square.jpg" alt="Prešernov trg z rožnato Frančiškansko cerkvijo in spomenikom pesnika" data-t-alt="lm_preseren_alt">
+            <div class="image-credit">Photo: Petar Milošević, Wikimedia Commons, CC BY-SA 4.0</div>
+          </div>
+          <div class="landmark-card-header">
+            <h3 data-t="lm_preseren_name">Prešernov trg</h3>
+          </div>
+          <div class="landmark-card-body">
+            <p data-t="lm_preseren_desc">Osrednji trg v Ljubljani, poimenovan po največjem slovenskem pesniku Francetu Prešernu. Trg je srce družabnega življenja v mestu, koder se zgrinjajo vse poti.</p>
+            <div class="landmark-route">
+              <span class="route-label" data-t="nav_getting_around">Prevoz</span>
+              <p class="route-desc" data-t="lm_preseren_how">Peš: Zgodovinsko jedro mesta. Vsi avtobusi, ki vozijo mimo centra, imajo postajališča v bližini (npr. Bavarski dvor ali Pošta).</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Landmark 2: Franciscan Church -->
+        <div class="landmark-card reveal">
+          <div class="landmark-image-wrapper">
+            <img src="images/franciscan-church.jpg" alt="Rožnata Frančiškanska cerkev na Prešernovem trgu" data-t-alt="lm_franciscan_alt">
+            <div class="image-credit">Photo: Jakub Hałun, Wikimedia Commons, CC BY 4.0</div>
+          </div>
+          <div class="landmark-card-header">
+            <h3 data-t="lm_franciscan_name">Frančiškanska cerkev</h3>
+          </div>
+          <div class="landmark-card-body">
+            <p data-t="lm_franciscan_desc">Prepoznavna rožnata baročna cerkev, zgrajena v 17. stoletju, ki s svojo barvo in lego obvladuje severni del Prešernovega trga.</p>
+            <div class="landmark-route">
+              <span class="route-label" data-t="nav_getting_around">Prevoz</span>
+              <p class="route-desc" data-t="lm_franciscan_how">Peš: Nahaja se neposredno na Prešernovem trgu.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Landmark 3: Triple Bridge -->
+        <div class="landmark-card reveal">
+          <div class="landmark-image-wrapper">
+            <img src="images/triple-bridge.jpg" alt="Tromostovje arhitekta Jožeta Plečnika čez Ljubljanico" data-t-alt="lm_triple_alt">
+            <div class="image-credit">Photo: Petar Milošević, Wikimedia Commons, CC BY-SA 4.0</div>
+          </div>
+          <div class="landmark-card-header">
+            <h3 data-t="lm_triple_name">Tromostovje</h3>
+          </div>
+          <div class="landmark-card-body">
+            <p data-t="lm_triple_desc">Skupina treh mostov čez reko Ljubljanico, ki povezujejo Prešernov trg s starim mestnim jedrom. Arhitekt Jože Plečnik je leta 1929 osrednjemu kamnitemu mostu dodal dva stranska mostova za pešce.</p>
+            <div class="landmark-route">
+              <span class="route-label" data-t="nav_getting_around">Prevoz</span>
+              <p class="route-desc" data-t="lm_triple_how">Peš: Povezuje Prešernov trg z Mestnim trgom.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Landmark 4: Dragon Bridge -->
+        <div class="landmark-card reveal">
+          <div class="landmark-image-wrapper">
+            <img src="images/dragon-bridge.jpg" alt="Secesijski Zmajski most z bronastim kipom zmaja" data-t-alt="lm_dragon_alt">
+            <div class="image-credit">Photo: Thomas Ledl, Wikimedia Commons, CC BY-SA 4.0</div>
+          </div>
+          <div class="landmark-card-header">
+            <h3 data-t="lm_dragon_name">Zmajski most</h3>
+          </div>
+          <div class="landmark-card-body">
+            <p data-t="lm_dragon_desc">Zgrajen na začetku 20. stoletja v secesijskem slogu. Most krasijo štirje bronasti kipi zmajev, ki so simbol mesta.</p>
+            <div class="landmark-route">
+              <span class="route-label" data-t="nav_getting_around">Prevoz</span>
+              <p class="route-desc" data-t="lm_dragon_how">Peš: 5 minut hoje vzhodno od Prešernovega trga ob reki.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Woven Did You Know: Dragon Myth -->
+      <div class="dyk-callout reveal" style="margin: 48px 0;">
+        <div class="dyk-header">
+          <svg viewBox="0 0 64 64">
+            <path d="M32 8 C22 18 12 24 4 28 C8 36 16 40 24 38 C22 46 16 52 8 56 C18 58 26 54 32 46 C38 54 46 58 56 56 C48 52 42 46 40 38 C48 40 56 36 60 28 C52 24 42 18 32 8 Z" />
+          </svg>
+          <span class="dyk-title-text" data-t="dyk_title">Ali ste vedeli?</span>
+        </div>
+        <h4 data-t="dyk_myth_title">Mit o nastanku zmaja</h4>
+        <p data-t="dyk_myth_text">Po grški legendi naj bi grški junak Jazon in njegovi Argonavti na poti domov ustanovili Ljubljano, potem ko so v bližnjem barju premagali strašnega močvirskega zmaja.</p>
+      </div>
+
+      <div class="landmarks-grid">
+
+        <!-- Landmark 5: Castle -->
+        <div class="landmark-card reveal">
+          <div class="landmark-image-wrapper">
+            <img src="images/ljubljana-castle.jpg" alt="Ljubljanski grad na Grajskem griču nad mestom" data-t-alt="lm_castle_alt">
+            <div class="image-credit">Photo: Mihael Grmek, Wikimedia Commons, CC BY-SA 3.0</div>
+          </div>
+          <div class="landmark-card-header">
+            <h3 data-t="lm_castle_name">Ljubljanski grad</h3>
+          </div>
+          <div class="landmark-card-body">
+            <p data-t="lm_castle_desc">Srednjeveška trdnjava na Grajskem griču nad mestom. Ponuja izjemen razgled...</p>
+            <div class="landmark-route">
+              <span class="route-label" data-t="nav_getting_around">Prevoz</span>
+              <p class="route-desc" data-t="lm_castle_how">Vzpon peš po slikovitih stezah iz Starega trga ali z vzpenjačo s Krekovega trga.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Landmark 6: Old Town -->
+        <div class="landmark-card reveal">
+          <div class="landmark-image-wrapper">
+            <img src="images/town-hall.jpg" alt="Mestni trg z rotovžem in Robbovim vodnjakom" data-t-alt="lm_old_town_alt">
+            <div class="image-credit">Photo: Tournasol7, Wikimedia Commons, CC BY 4.0</div>
+          </div>
+          <div class="landmark-card-header">
+            <h3 data-t="lm_old_town_name">Staro mestno jedro in Mestni trg</h3>
+          </div>
+          <div class="landmark-card-body">
+            <p data-t="lm_old_town_desc">Zgodovinsko središče mesta pod Grajskim gričem. Mestni trg obdajajo baročne in srednjeveške hiše...</p>
+            <div class="landmark-route">
+              <span class="route-label" data-t="nav_getting_around">Prevoz</span>
+              <p class="route-desc" data-t="lm_old_town_how">Peš: Prečkajte Tromostovje in stopite naravnost na Mestni trg.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Landmark 7: Central Market -->
+        <div class="landmark-card reveal">
+          <div class="landmark-image-wrapper">
+            <img src="images/central-market.jpg" alt="Plečnikove pokrite tržnice ob reki Ljubljanici" data-t-alt="lm_market_alt">
+            <div class="image-credit">Photo: domdomegg, Wikimedia Commons, CC BY 4.0</div>
+          </div>
+          <div class="landmark-card-header">
+            <h3 data-t="lm_market_name">Osrednja ljubljanska tržnica</h3>
+          </div>
+          <div class="landmark-card-body">
+            <p data-t="lm_market_desc">Zasnoval jo je Jože Plečnik. Tržnica obsega odprti del na Vodnikovem trgu...</p>
+            <div class="landmark-route">
+              <span class="route-label" data-t="nav_getting_around">Prevoz</span>
+              <p class="route-desc" data-t="lm_market_how">Peš: Nahaja se med Tromostovjem in Zmajskim mostom na desnem bregu reke.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Landmark 8: Cathedral -->
+        <div class="landmark-card reveal">
+          <div class="landmark-image-wrapper">
+            <img src="images/cathedral.jpg" alt="Stolnica sv. Nikolaja z zeleno kupolo in zvonikoma" data-t-alt="lm_cathedral_alt">
+            <div class="image-credit">Photo: Petar Milošević, Wikimedia Commons, CC BY-SA 4.0</div>
+          </div>
+          <div class="landmark-card-header">
+            <h3 data-t="lm_cathedral_name">Stolnica sv. Nikolaja</h3>
+          </div>
+          <div class="landmark-card-body">
+            <p data-t="lm_cathedral_desc">Baročna katedrala z značilno zeleno kupolo in dvema zvonikoma...</p>
+            <div class="landmark-route">
+              <span class="route-label" data-t="nav_getting_around">Prevoz</span>
+              <p class="route-desc" data-t="lm_cathedral_how">Peš: Tik ob Osrednji tržnici na Ciril-Metodovem trgu.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Landmark 9: Tivoli Park -->
+        <div class="landmark-card reveal">
+          <div class="landmark-image-wrapper">
+            <img src="images/tivoli-park.jpg" alt="Jakopičevo sprehajališče v parku Tivoli" data-t-alt="lm_tivoli_alt">
+            <div class="image-credit">Photo: Petar Milošević, Wikimedia Commons, CC BY-SA 4.0</div>
+          </div>
+          <div class="landmark-card-header">
+            <h3 data-t="lm_tivoli_name">Park Tivoli</h3>
+          </div>
+          <div class="landmark-card-body">
+            <p data-t="lm_tivoli_desc">Največji ljubljanski park, ki se razprostira tik ob mestnem središču...</p>
+            <div class="landmark-route">
+              <span class="route-label" data-t="nav_getting_around">Prevoz</span>
+              <p class="route-desc" data-t="lm_tivoli_how">Peš: Približno 10-15 minut hoje zahodno od Prešernovega trga skozi Cankarjevo ulico.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Landmark 10: Metelkova -->
+        <div class="landmark-card reveal">
+          <div class="landmark-image-wrapper">
+            <img src="images/metelkova.jpg" alt="Ulična umetnost in grafiti v avtonomnem centru Metelkova" data-t-alt="lm_metelkova_alt">
+            <div class="image-credit">Photo: Rok, Wikimedia Commons, CC BY-SA 2.0</div>
+          </div>
+          <div class="landmark-card-header">
+            <h3 data-t="lm_metelkova_name">Metelkova mesto</h3>
+          </div>
+          <div class="landmark-card-body">
+            <p data-t="lm_metelkova_desc">Avtonomni kulturni center, ki se nahaja v nekdanji vojašnici...</p>
+            <div class="landmark-route">
+              <span class="route-label" data-t="nav_getting_around">Prevoz</span>
+              <p class="route-desc" data-t="lm_metelkova_how">Peš: 15 minut hoje severovzhodno od centra ali 5 minut od glavne železniške postaje.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Woven Did You Know: Joze Plecnik -->
+      <div class="dyk-callout reveal" style="margin: 48px 0;">
+        <div class="dyk-header">
+          <svg viewBox="0 0 64 64">
+            <path d="M32 8 C22 18 12 24 4 28 C8 36 16 40 24 38 C22 46 16 52 8 56 C18 58 26 54 32 46 C38 54 46 58 56 56 C48 52 42 46 40 38 C48 40 56 36 60 28 C52 24 42 18 32 8 Z" />
+          </svg>
+          <span class="dyk-title-text" data-t="dyk_title">Ali ste vedeli?</span>
+        </div>
+        <h4 data-t="dyk_plecnik_title">Mesto enega arhitekta</h4>
+        <p data-t="dyk_plecnik_text">Skoraj celoten videz sodobne Ljubljane – mostovi, tržnica, rečna nabrežja in Narodna knjižnica – je delo enega samega genialnega arhitekta, Jožeta Plečnika.</p>
+      </div>
+
+      <div class="landmarks-grid">
+
+        <!-- Landmark 11: Congress Square -->
+        <div class="landmark-card reveal">
+          <div class="landmark-image-wrapper">
+            <img src="images/congress-square.jpg" alt="Kongresni trg z Uršulinsko cerkvijo in parkom Zvezda" data-t-alt="lm_congress_alt">
+            <div class="image-credit">Photo: Ziga at Slovenian Wikipedia, Wikimedia Commons, Public domain</div>
+          </div>
+          <div class="landmark-card-header">
+            <h3 data-t="lm_congress_name">Kongresni trg</h3>
+          </div>
+          <div class="landmark-card-body">
+            <p data-t="lm_congress_desc">Eden najpomembnejših trgov v mestu, obdan s ključnimi stavbami...</p>
+            <div class="landmark-route">
+              <span class="route-label" data-t="nav_getting_around">Prevoz</span>
+              <p class="route-desc" data-t="lm_congress_how">Peš: 5 minut hoje jugozahodno od Prešernovega trga.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Landmark 12: Republic Square -->
+        <div class="landmark-card reveal">
+          <div class="landmark-image-wrapper">
+            <img src="images/republic-square.jpg" alt="Trg republike z brutalistično arhitekturo stolpnic" data-t-alt="lm_republic_alt">
+            <div class="image-credit">Photo: MZaplotnik, Wikimedia Commons, CC BY-SA 3.0</div>
+          </div>
+          <div class="landmark-card-header">
+            <h3 data-t="lm_republic_name">Trg republike</h3>
+          </div>
+          <div class="landmark-card-body">
+            <p data-t="lm_republic_desc">Največji trg v Ljubljani, ki ga je zasnoval arhitekt Edvard Ravnikar in brutalističnem slogu...</p>
+            <div class="landmark-route">
+              <span class="route-label" data-t="nav_getting_around">Prevoz</span>
+              <p class="route-desc" data-t="lm_republic_how">Peš: Tik ob Kongresnem trgu proti zahodu.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Landmark 13: National Gallery -->
+        <div class="landmark-card reveal">
+          <div class="landmark-image-wrapper">
+            <img src="images/national-gallery.jpg" alt="Fasada Narodne galerije v Ljubljani" data-t-alt="lm_national_gallery_alt">
+            <div class="image-credit">Photo: John of Kastav, Wikimedia Commons, Public domain</div>
+          </div>
+          <div class="landmark-card-header">
+            <h3 data-t="lm_national_gallery_name">Narodna galerija</h3>
+          </div>
+          <div class="landmark-card-body">
+            <p data-t="lm_national_gallery_desc">Osrednji slovenski muzej umetnosti, ki hrani največjo zbirko likovnih del...</p>
+            <div class="landmark-route">
+              <span class="route-label" data-t="nav_getting_around">Prevoz</span>
+              <p class="route-desc" data-t="lm_national_gallery_how">Peš: 10 minut hoje od Prešernovega trga, tik pred vhodom v park Tivoli.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Landmark 14: City Museum -->
+        <div class="landmark-card reveal">
+          <div class="landmark-image-wrapper">
+            <img src="images/city-museum.jpg" alt="Mestni muzej v renesančni Turjaški palači" data-t-alt="lm_city_museum_alt">
+            <div class="image-credit">Photo: Petar Milošević, Wikimedia Commons, CC BY-SA 4.0</div>
+          </div>
+          <div class="landmark-card-header">
+            <h3 data-t="lm_city_museum_name">Mestni muzej Ljubljane</h3>
+          </div>
+          <div class="landmark-card-body">
+            <p data-t="lm_city_museum_desc">Muzej v renesančni Turjaški palači, ki prikazuje tisočletno zgodovino mesta...</p>
+            <div class="landmark-route">
+              <span class="route-label" data-t="nav_getting_around">Prevoz</span>
+              <p class="route-desc" data-t="lm_city_museum_how">Peš: V južnem delu peš cone, 5 minut južno od Kongresnega trga.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Landmark 15: Skyscraper -->
+        <div class="landmark-card reveal">
+          <div class="landmark-image-wrapper">
+            <img src="images/skyscraper.jpg" alt="Pogled na stolpnico Nebotičnik iz Slovenske ceste" data-t-alt="lm_skyscraper_alt">
+            <div class="image-credit">Photo: Petar Milošević, Wikimedia Commons, CC BY-SA 4.0</div>
+          </div>
+          <div class="landmark-card-header">
+            <h3 data-t="lm_skyscraper_name">Nebotičnik</h3>
+          </div>
+          <div class="landmark-card-body">
+            <p data-t="lm_skyscraper_desc">Zgrajen leta 1933 po načrtih Vladimirja Šubica. Ob odprtju je bil najvišja stavba...</p>
+            <div class="landmark-route">
+              <span class="route-label" data-t="nav_getting_around">Prevoz</span>
+              <p class="route-desc" data-t="lm_skyscraper_how">Peš: Na Slovenski cesti, 5 minut hoje severozahodno od Prešernovega trga.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Landmark 16: Ljubljanica River -->
+        <div class="landmark-card reveal">
+          <div class="landmark-image-wrapper">
+            <img src="images/ljubljanica-river.jpg" alt="Nabrežje reke Ljubljanice s kavarnami in vrbami" data-t-alt="lm_river_alt">
+            <div class="image-credit">Photo: Petar Milošević, Wikimedia Commons, CC BY-SA 4.0</div>
+          </div>
+          <div class="landmark-card-header">
+            <h3 data-t="lm_river_name">Reka Ljubljanica</h3>
+          </div>
+          <div class="landmark-card-body">
+            <p data-t="lm_river_desc">Reka, ki teče skozi središče mesta in mu daje edinstven značaj...</p>
+            <div class="landmark-route">
+              <span class="route-label" data-t="nav_getting_around">Prevoz</span>
+              <p class="route-desc" data-t="lm_river_how">Peš: Teče skozi samo jedro mesta pod vsemi mestnimi mostovi.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Landmark 17: Upper Square -->
+        <div class="landmark-card reveal">
+          <div class="landmark-image-wrapper">
+            <img src="images/upper-square.jpg" alt="Srednjeveški Gornji trg pod grajskim hribom" data-t-alt="lm_upper_square_alt">
+            <div class="image-credit">Photo: Tournasol7, Wikimedia Commons, CC BY 4.0</div>
+          </div>
+          <div class="landmark-card-header">
+            <h3 data-t="lm_upper_square_name">Gornji trg</h3>
+          </div>
+          <div class="landmark-card-body">
+            <p data-t="lm_upper_square_desc">Najstarejši in najbolj miren del zgodovinskega mestnega jedra pod gradom...</p>
+            <div class="landmark-route">
+              <span class="route-label" data-t="nav_getting_around">Prevoz</span>
+              <p class="route-desc" data-t="lm_upper_square_how">Peš: Nadaljevanje Starega trga proti jugu pod grajskim hribom.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Landmark 18: Roman Emona -->
+        <div class="landmark-card reveal">
+          <div class="landmark-image-wrapper">
+            <img src="images/roman-emona.jpg" alt="Rimsko obzidje v soseski Mirje v Ljubljani" data-t-alt="lm_emona_alt">
+            <div class="image-credit">Photo: juanma from Barcelona, Spain, Wikimedia Commons, CC BY 2.0</div>
+          </div>
+          <div class="landmark-card-header">
+            <h3 data-t="lm_emona_name">Rimski ostanki Emone</h3>
+          </div>
+          <div class="landmark-card-body">
+            <p data-t="lm_emona_desc">Ljubljana stoji na najdišču rimskega mesta Emona, ustanovljenega pred več kot 2000 leti...</p>
+            <div class="landmark-route">
+              <span class="route-label" data-t="nav_getting_around">Prevoz</span>
+              <p class="route-desc" data-t="lm_emona_how">Peš: 10-15 minut hoje jugozahodno od mestnega središča v soseski Mirje.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="index.html">
+          <img src="images/logo.png" alt="Zmajev Pot logo" class="footer-logo-img">
+        </a>
+        <p data-t="footer_text">Nepodpisani, neodvisni popotniški vodnik po Ljubljani.</p>
+        <p data-t="footer_disclaimer" style="margin-top: 8px; font-size: 0.85rem; opacity: 0.7;">Brez oglaševanja, brez sledenja, brez zapletov. Zgrajeno za pešce.</p>
+      </div>
+      <div class="footer-links">
+        <ul>
+          <li><a href="index.html" data-t="nav_home">Domov</a></li>
+          <li><a href="landmarks.html" data-t="nav_landmarks">Znamenitosti</a></li>
+          <li><a href="itineraries.html" data-t="nav_itineraries">Itinerarji</a></li>
+        </ul>
+        <ul>
+          <li><a href="getting-around.html" data-t="nav_getting_around">Prevoz</a></li>
+          <li><a href="practical.html" data-t="nav_practical">Praktično</a></li>
+          <li><a href="about.html" data-t="nav_about">O vodniku</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p data-t="footer_copy">© 2026 Zmajev Pot. Vse pravice pridržane.</p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="translations-sl.js"></script>
+  <script src="translations-en.js"></script>
+  <script src="translations-ka.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
