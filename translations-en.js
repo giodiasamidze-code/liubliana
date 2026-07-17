@@ -198,7 +198,14 @@ const translationsEn = {
   "lm_skyscraper_alt": "View of the Nebotičnik Skyscraper from Slovenska Street",
   "lm_river_alt": "The banks of the Ljubljanica River lined with outdoor cafes and willows",
   "lm_upper_square_alt": "The medieval Upper Square nestled under Castle Hill",
-  "lm_emona_alt": "The reconstructed Roman Emona walls in the Mirje neighborhood"
+  "lm_emona_alt": "The reconstructed Roman Emona walls in the Mirje neighborhood",
+  "ga_walk_alt": "Old Square pedestrian street in Ljubljana under Castle Hill",
+  "ga_bus_alt": "LPP city bus line 27 in Ljubljana",
+  "ga_funicular_alt": "The Ljubljana Castle Funicular passenger cabin",
+  "ga_taxi_alt": "The banks of the Ljubljanica River lined with trees and walkways",
+  "fd_cuisine_alt": "Traditional Slovenian Carniolan sausage served on a plate",
+  "pr_street_alt": "Mestni trg street in Ljubljana with historic buildings and cobbled street",
+  "ab_exploration_alt": "A quiet street view of Gornji trg under Castle Hill"
 };
 
 const phrasebookEn = [

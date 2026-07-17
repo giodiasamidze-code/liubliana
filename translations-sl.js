@@ -198,7 +198,14 @@ const translationsSl = {
   "lm_skyscraper_alt": "Pogled na stolpnico Nebotičnik iz Slovenske ceste",
   "lm_river_alt": "Nabrežje reke Ljubljanice s kavarnami in vrbami",
   "lm_upper_square_alt": "Srednjeveški Gornji trg pod grajskim hribom",
-  "lm_emona_alt": "Rimsko obzidje v soseski Mirje v Ljubljani"
+  "lm_emona_alt": "Rimsko obzidje v soseski Mirje v Ljubljani",
+  "ga_walk_alt": "Srednjeveški pešec na Gornjem trgu v Ljubljani pod grajskim hribom",
+  "ga_bus_alt": "Mestni avtobus LPP linije 27 v Ljubljani",
+  "ga_funicular_alt": "Potniška kabina Ljubljanske grajske vzpenjače",
+  "ga_taxi_alt": "Nabrežje reke Ljubljanice z drevesi in pešpotmi",
+  "fd_cuisine_alt": "Tradicionalna slovenska kranjska klobasa postrežena na krožniku",
+  "pr_street_alt": "Mestni trg v Ljubljani z zgodovinskimi stavbami in tlakovano ulico",
+  "ab_exploration_alt": "Miren pogled na Gornji trg pod grajskim hribom"
 };
 
 const phrasebookSl = [
