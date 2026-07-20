@@ -16,9 +16,53 @@ const phrasebookData = (typeof phrasebookSl !== 'undefined') ? phrasebookSl.map(
 })) : [];
 
 document.addEventListener('DOMContentLoaded', () => {
-  // --- 1. Language Switcher Logic ---
+  // --- 0. Day/Night Theme Setup & State ---
+  const themeToggle = document.getElementById('theme-toggle');
+  const savedTheme = localStorage.getItem('theme') || 'day';
+  if (savedTheme === 'night') {
+    document.body.classList.add('night-mode');
+  } else {
+    document.body.classList.remove('night-mode');
+  }
+
+  if (themeToggle) {
+    themeToggle.addEventListener('click', () => {
+      document.body.classList.toggle('night-mode');
+      const isNight = document.body.classList.contains('night-mode');
+      localStorage.setItem('theme', isNight ? 'night' : 'day');
+    });
+  }
+
+  // --- 1. Language Switcher Setup & State ---
   const DEFAULT_LANG = 'sl';
   let currentLang = localStorage.getItem('selectedLanguage') || DEFAULT_LANG;
+
+  // --- 2. Ambient Background Injection (Option B) ---
+  const ambientBg = document.createElement('div');
+  ambientBg.className = 'ambient-bg';
+  ambientBg.innerHTML = `
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  `;
+  document.body.prepend(ambientBg);
+
+  // --- 3. Dynamic Bus Icon Conversion (Option B) ---
+  document.querySelectorAll('svg').forEach(svg => {
+    const path = svg.querySelector('path');
+    if (path && path.getAttribute('d') && path.getAttribute('d').startsWith('M12 2c-4.42 0-8 .5-8 4v10')) {
+      svg.classList.add('bus-svg');
+      svg.innerHTML = `
+        <path d="M12 2c-4.42 0-8 .5-8 4v10c0 .88.39 1.67 1 2.22V20c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h8v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1.78c.61-.55 1-1.34 1-2.22V6c0-3.5-3.58-4-8-4zM19 11H5V6h14v5z" />
+        <circle cx="8" cy="15.5" r="1.5" class="bus-wheel" stroke-dasharray="2 1.5" stroke="currentColor" stroke-width="0.7" fill="none" />
+        <circle cx="16" cy="15.5" r="1.5" class="bus-wheel-right" stroke-dasharray="2 1.5" stroke="currentColor" stroke-width="0.7" fill="none" />
+      `;
+    }
+  });
+
+
+
+  // --- 5. Language Switcher Logic ---
 
   // Function to apply translation strings to the DOM
   function setLanguage(lang) {
@@ -53,6 +97,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Set html lang attribute
     document.documentElement.lang = lang;
+
+
 
     // Toggle active state of language switcher buttons
     document.querySelectorAll('.lang-btn').forEach(btn => {
@@ -139,11 +185,13 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!tbody) return;
     
     tbody.innerHTML = '';
-    phrasebookData.forEach(row => {
+    phrasebookData.forEach((row, index) => {
+      const num = String(index + 1).padStart(2, '0');
       const tr = document.createElement('tr');
       tr.innerHTML = `
+        <td class="phrase-num">${num}</td>
         <td class="phrase-sl">${row.sl}</td>
-        <td>${row.en}</td>
+        <td class="phrase-en">${row.en}</td>
         <td class="phrase-ka">${row.ka}</td>
         <td class="phrase-pron">${row.pron}</td>
       `;
@@ -298,4 +346,308 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // --- 6. Initialize App Language ---
   setLanguage(currentLang);
+
+  // --- 7. Three.js Hero Background (Dragon/Route Sphere) ---
+  if (document.getElementById('hero-canvas-container')) {
+    initHeroSphere();
+  }
+
+  function initHeroSphere() {
+    const container = document.getElementById('hero-canvas-container');
+    if (!container) return;
+
+    // WebGL detection helper
+    function hasWebGL() {
+      try {
+        const canvas = document.createElement('canvas');
+        return !!(window.WebGLRenderingContext && (canvas.getContext('webgl') || canvas.getContext('experimental-webgl')));
+      } catch (e) {
+        return false;
+      }
+    }
+
+    // Fallback on mobile devices (width < 768) or when WebGL is unsupported
+    const isMobile = window.innerWidth < 768;
+    if (!hasWebGL() || isMobile) {
+      document.body.classList.add('hero-fallback-active');
+      return;
+    }
+
+    // Three.js Setup
+    let width = container.clientWidth;
+    let height = container.clientHeight;
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 1000);
+    camera.position.set(0, 0, 5.5);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    renderer.setSize(width, height);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    container.appendChild(renderer.domElement);
+
+    // Create shared star texture
+    const starCanvas = document.createElement('canvas');
+    starCanvas.width = 16;
+    starCanvas.height = 16;
+    const starCtx = starCanvas.getContext('2d');
+    const grad = starCtx.createRadialGradient(8, 8, 0, 8, 8, 8);
+    grad.addColorStop(0, 'rgba(255, 255, 255, 1)');
+    grad.addColorStop(0.3, 'rgba(255, 255, 255, 0.8)');
+    grad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+    starCtx.fillStyle = grad;
+    starCtx.fillRect(0, 0, 16, 16);
+    const starTexture = new THREE.CanvasTexture(starCanvas);
+
+    // Group for rotating elements (rendered on all pages)
+    const globeGroup = new THREE.Group();
+    scene.add(globeGroup);
+
+    const radius = 2.0;
+
+    // 1. Wireframe Globe (Latitude & Longitude Rings)
+    const gridColor = 0xd07052; // Terracotta/Gold accent color
+    const lineMaterial = new THREE.LineBasicMaterial({
+      color: gridColor,
+      transparent: true,
+      opacity: 0.45
+    });
+
+    // Create vertical longitude rings
+    const lonSegments = 16;
+    for (let i = 0; i < lonSegments; i++) {
+      const angle = (i * Math.PI) / lonSegments;
+      const ringGeo = new THREE.BufferGeometry();
+      const points = [];
+      const steps = 64;
+      for (let j = 0; j <= steps; j++) {
+        const theta = (j / steps) * Math.PI * 2;
+        const x = radius * Math.cos(theta);
+        const y = radius * Math.sin(theta);
+        points.push(new THREE.Vector3(x, y, 0));
+      }
+      ringGeo.setFromPoints(points);
+      const ring = new THREE.Line(ringGeo, lineMaterial);
+      ring.rotation.y = angle;
+      globeGroup.add(ring);
+    }
+
+    // Create horizontal latitude rings
+    const latSegments = 12;
+    for (let i = 1; i < latSegments; i++) {
+      const phi = (i * Math.PI) / latSegments;
+      const r = radius * Math.sin(phi);
+      const y = radius * Math.cos(phi);
+
+      const ringGeo = new THREE.BufferGeometry();
+      const points = [];
+      const steps = 64;
+      for (let j = 0; j <= steps; j++) {
+        const theta = (j / steps) * Math.PI * 2;
+        const x = r * Math.cos(theta);
+        const z = r * Math.sin(theta);
+        points.push(new THREE.Vector3(x, y, z));
+      }
+      ringGeo.setFromPoints(points);
+      const ring = new THREE.Line(ringGeo, lineMaterial);
+      globeGroup.add(ring);
+    }
+
+    // 2. Dragon Scale Texture Spherical Overlay
+    const scaleCanvas = document.createElement('canvas');
+    scaleCanvas.width = 512;
+    scaleCanvas.height = 256;
+    const ctx = scaleCanvas.getContext('2d');
+    ctx.clearRect(0, 0, 512, 256);
+    ctx.strokeStyle = 'rgba(208, 112, 82, 0.22)';
+    ctx.lineWidth = 1.8;
+
+    const rows = 12;
+    const cols = 24;
+    const cellWidth = 512 / cols;
+    const cellHeight = 256 / rows;
+
+    for (let r = 0; r < rows + 1; r++) {
+      const y = r * cellHeight;
+      const offset = (r % 2) * (cellWidth / 2);
+      for (let c = -1; c < cols + 1; c++) {
+        const x = c * cellWidth + offset;
+        ctx.beginPath();
+        ctx.bezierCurveTo(x, y, x + cellWidth / 4, y + cellHeight * 0.75, x + cellWidth / 2, y + cellHeight * 0.75);
+        ctx.bezierCurveTo(x + cellWidth / 2, y + cellHeight * 0.75, x + cellWidth * 0.75, y + cellHeight * 0.75, x + cellWidth, y);
+        ctx.stroke();
+      }
+    }
+
+    const scaleTexture = new THREE.CanvasTexture(scaleCanvas);
+    scaleTexture.wrapS = THREE.RepeatWrapping;
+    scaleTexture.wrapT = THREE.RepeatWrapping;
+
+    // Material that responds to lighting to create the 3D depth and rim glow
+    const sphereMat = new THREE.MeshPhongMaterial({
+      map: scaleTexture,
+      transparent: true,
+      opacity: 0.55,
+      shininess: 45,
+      specular: 0xd07052,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false
+    });
+
+    const scaleGeo = new THREE.SphereGeometry(radius * 0.995, 36, 36);
+    const scaleMesh = new THREE.Mesh(scaleGeo, sphereMat);
+    globeGroup.add(scaleMesh);
+
+    // 3. Lighting to construct the soft gold glow / rim-light on one side
+    const ambientLight = new THREE.AmbientLight(0x1f3e2d, 0.6); // Muted dark green fill light
+    scene.add(ambientLight);
+
+    const dirLight = new THREE.DirectionalLight(0xd07052, 2.5); // Warm gold highlight light
+    dirLight.position.set(5, 3.5, 4);
+    scene.add(dirLight);
+
+    // 4. Starfield Backgrounds
+    const starCount = 200;
+
+    // A. Shared Green Twinkling Starfield
+    const greenStarGeo = new THREE.BufferGeometry();
+    const greenStarPositions = new Float32Array(starCount * 3);
+    const greenStarColors = new Float32Array(starCount * 3);
+    const greenStarPhases = new Float32Array(starCount);
+    const greenStarSpeeds = new Float32Array(starCount);
+
+    // Green star colors (#629c7e) -> RGB (0.38, 0.61, 0.49)
+    const greenR = 0.38;
+    const greenG = 0.61;
+    const greenB = 0.49;
+
+    for (let i = 0; i < starCount; i++) {
+      const theta = Math.random() * Math.PI * 2;
+      const phi = Math.acos((Math.random() * 2) - 1);
+      const dist = 7 + Math.random() * 10;
+      greenStarPositions[i * 3] = dist * Math.sin(phi) * Math.cos(theta);
+      greenStarPositions[i * 3 + 1] = dist * Math.sin(phi) * Math.sin(theta);
+      greenStarPositions[i * 3 + 2] = dist * Math.cos(phi);
+
+      greenStarPhases[i] = Math.random() * Math.PI * 2;
+      greenStarSpeeds[i] = 1.0 + Math.random() * 1.5;
+
+      greenStarColors[i * 3] = greenR;
+      greenStarColors[i * 3 + 1] = greenG;
+      greenStarColors[i * 3 + 2] = greenB;
+    }
+    greenStarGeo.setAttribute('position', new THREE.BufferAttribute(greenStarPositions, 3));
+    greenStarGeo.setAttribute('color', new THREE.BufferAttribute(greenStarColors, 3));
+
+    const greenStarMat = new THREE.PointsMaterial({
+      size: 0.15,
+      map: starTexture,
+      vertexColors: true, // Enable vertex colors for twinkling
+      transparent: true,
+      opacity: 0.8,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false
+    });
+    const starfieldGreen = new THREE.Points(greenStarGeo, greenStarMat);
+    scene.add(starfieldGreen);
+
+    // B. White/Gold Starfield (rendered on all pages)
+    const whiteStarGeo = new THREE.BufferGeometry();
+    const whiteStarPositions = new Float32Array(starCount * 3);
+    for (let i = 0; i < starCount; i++) {
+      const theta = Math.random() * Math.PI * 2;
+      const phi = Math.acos((Math.random() * 2) - 1);
+      const dist = 7 + Math.random() * 10;
+      whiteStarPositions[i * 3] = dist * Math.sin(phi) * Math.cos(theta);
+      whiteStarPositions[i * 3 + 1] = dist * Math.sin(phi) * Math.sin(theta);
+      whiteStarPositions[i * 3 + 2] = dist * Math.cos(phi);
+    }
+    whiteStarGeo.setAttribute('position', new THREE.BufferAttribute(whiteStarPositions, 3));
+
+    const whiteStarMat = new THREE.PointsMaterial({
+      color: 0xffffff,
+      size: 0.12,
+      map: starTexture,
+      transparent: true,
+      opacity: 0.7,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false
+    });
+    const starfieldWhite = new THREE.Points(whiteStarGeo, whiteStarMat);
+    scene.add(starfieldWhite);
+
+    // 5. Animation loop, Visibility and Reduced Motion checks
+    const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let isReducedMotion = mediaQuery.matches;
+    mediaQuery.addEventListener('change', () => {
+      isReducedMotion = mediaQuery.matches;
+    });
+
+    let animationFrameId = null;
+    const clock = new THREE.Clock();
+
+    function animate() {
+      animationFrameId = requestAnimationFrame(animate);
+
+      const delta = clock.getDelta();
+
+      if (document.visibilityState === 'visible') {
+        if (!isReducedMotion) {
+          const time = clock.getElapsedTime();
+
+          // Twinkle the green starfield
+          const greenColorAttribute = greenStarGeo.getAttribute('color');
+          for (let i = 0; i < starCount; i++) {
+            const phase = greenStarPhases[i];
+            const speed = greenStarSpeeds[i];
+            const factor = 0.15 + 0.85 * (0.5 + 0.5 * Math.sin(time * speed + phase));
+            greenColorAttribute.setXYZ(i, greenR * factor, greenG * factor, greenB * factor);
+          }
+          greenColorAttribute.needsUpdate = true;
+
+          // Rotate globe
+          const rotationSpeed = (Math.PI * 2) / 75;
+          globeGroup.rotation.y += rotationSpeed * delta;
+          globeGroup.rotation.x += (rotationSpeed * 0.15) * delta;
+
+          // White stars drift slowly
+          if (starfieldWhite) {
+            starfieldWhite.rotation.y += 0.003 * delta;
+          }
+
+          // Green stars drift slowly
+          starfieldGreen.rotation.y += 0.003 * delta;
+        }
+        renderer.render(scene, camera);
+      }
+    }
+
+    clock.start();
+    animate();
+
+    // Pause animation when tab is not active
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'hidden') {
+        if (animationFrameId) {
+          cancelAnimationFrame(animationFrameId);
+          animationFrameId = null;
+        }
+      } else {
+        if (!animationFrameId) {
+          clock.getDelta(); // Reset clock delta to avoid jumps
+          animate();
+        }
+      }
+    });
+
+    // Resize handler
+    window.addEventListener('resize', () => {
+      width = container.clientWidth;
+      height = container.clientHeight;
+      camera.aspect = width / height;
+      camera.updateProjectionMatrix();
+      renderer.setSize(width, height);
+    });
+  }
 });
+

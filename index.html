@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Nasičen, neodvisen popotniški vodnik po Ljubljani. Spoznajte mestne sisteme, znamenitosti, prevoze in kulinariko brez oglasov.">
   <title>Zmajev Pot - Popotniški vodnik</title>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=theme_toggle_v4">
 </head>
 <body data-page="home">
 
@@ -26,57 +26,34 @@
           <li><a href="getting-around.html" data-t="nav_getting_around">Prevoz</a></li>
           <li><a href="practical.html" data-t="nav_practical">Praktično</a></li>
           <li><a href="food-markets.html" data-t="nav_food_markets">Hrana & Življenje</a></li>
-          <li><a href="about.html" data-t="nav_about">O vodniku</a></li>
         </ul>
         <div class="lang-switcher">
           <button class="lang-btn active" data-lang="sl">SL</button>
           <button class="lang-btn" data-lang="en">EN</button>
           <button class="lang-btn" data-lang="ka">KA</button>
         </div>
+        <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle Night Mode">
+          <svg class="theme-icon moon-icon" viewBox="0 0 24 24"><path d="M12.3 22h-.1c-5.5 0-10-4.5-10-10 0-4.8 3.5-8.9 8.2-9.8.6-.1 1.2.3 1.3.9.1.6-.3 1.2-.9 1.3-3.7.8-6.4 4-6.4 7.9 0 4.4 3.6 8 8 8 3.9 0 7.1-2.6 7.9-6.4.1-.6.7-1 1.3-.9.6.1 1 .7.9 1.3-.9 4.7-5 8.2-9.8 8.2z"/></svg>
+          <svg class="theme-icon sun-icon" viewBox="0 0 24 24"><path d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1zM5.99 4.58c-.39-.39-1.03-.39-1.41 0s-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41L5.99 4.58zm12.37 12.37c-.39-.39-1.03-.39-1.41 0s-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41l-1.06-1.06zm1.06-10.96c.39-.39.39-1.03 0-1.41s-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06zM7.05 18.01c.39-.39.39-1.03 0-1.41s-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06z"/></svg>
+        </button>
       </nav>
     </div>
   </header>
 
   <!-- Hero Section -->
   <section class="hero">
+    <div id="hero-canvas-container"></div>
     <div class="container hero-content reveal">
-      <div class="hero-logo-container">
-        <img src="images/logo.png" alt="Zmajev Pot logo" class="hero-logo">
-      </div>
       <h1 data-t="home_hero_title">Odkrijte Ljubljano kot domačin</h1>
       <p data-t="home_hero_subtitle">Praktični vodnik po najbolj zeleni, pešcem prijazni prestolnici Evrope. Brez rezervacij, samo čista orientacija.</p>
       <a href="#content-grid" class="btn-primary" data-t="home_hero_cta">Začnite raziskovati</a>
     </div>
   </section>
 
-  <!-- Welcome Introduction -->
-  <section class="welcome-section">
-    <div class="container reveal">
-      <div style="max-width: 800px; margin: 0 auto; text-align: center;">
-        <h2 data-t="home_welcome_title">Preprosto, očarljivo in povsem prehodno</h2>
-        <p data-t="home_welcome_text" style="font-size: 1.1rem; line-height: 1.7; color: #4e5552;">
-          Dobrodošli v Ljubljani, glavnem mestu Slovenije. Tukaj se zgodovina ne skriva v zaprtih muzejih, temveč teče vzdolž reke, se vije skozi tlakovane ulice in vas pozdravlja z mostov. To spletno mesto je zasnovano za samostojne popotnike, ki želijo mesto raziskati peš. Spoznajte mestne sisteme, navigacijo in kulturo brez nepotrebnih oglasov ali zapletenih rezervacijskih sistemov.
-        </p>
-      </div>
-    </div>
-  </section>
 
-  <!-- Woven Did You Know? Callout -->
-  <div class="container reveal">
-    <div class="dyk-callout">
-      <div class="dyk-header">
-        <svg viewBox="0 0 64 64">
-          <path d="M32 8 C22 18 12 24 4 28 C8 36 16 40 24 38 C22 46 16 52 8 56 C18 58 26 54 32 46 C38 54 46 58 56 56 C48 52 42 46 40 38 C48 40 56 36 60 28 C52 24 42 18 32 8 Z" />
-        </svg>
-        <span class="dyk-title-text" data-t="dyk_title">Ali ste vedeli?</span>
-      </div>
-      <h4 data-t="dyk_green_title">Zelena prestolnica Evrope</h4>
-      <p data-t="dyk_green_text">Ljubljana je leta 2016 prejela naziv Zelena prestolnica Evrope zaradi izjemnega napredka pri zapiranju centra za promet in urejanju zelenih površin.</p>
-    </div>
-  </div>
 
   <!-- Content Navigation Grid -->
-  <section id="content-grid" style="background-color: #f3efe8; border-top: 1px solid var(--color-stone);">
+  <section id="content-grid" style="border-top: 1px solid var(--color-border);">
     <div class="container">
       <h2 data-t="home_grid_title" class="reveal">Kaj vas zanima?</h2>
       
@@ -131,18 +108,24 @@
           <a href="food-markets.html" class="arrow-link"><span data-t="home_hero_cta">Začnite raziskovati</span> →</a>
         </div>
 
-        <!-- Card 6 -->
-        <div class="feature-card reveal reveal-delay-3">
-          <div class="feature-icon-wrapper">
-            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
-          </div>
-          <h3 data-t="card_about_title">O tem projektu</h3>
-          <p data-t="card_about_desc">Zakaj smo zgradili ta vodnik in kaj namenoma izključujemo, da ohranjamo vsebino svežo.</p>
-          <a href="about.html" class="arrow-link"><span data-t="home_hero_cta">Začnite raziskovati</span> →</a>
         </div>
       </div>
     </div>
   </section>
+
+  <!-- Woven Did You Know? Callout -->
+  <div class="container reveal">
+    <div class="dyk-callout">
+      <div class="dyk-header">
+        <svg viewBox="0 0 64 64">
+          <path d="M32 8 C22 18 12 24 4 28 C8 36 16 40 24 38 C22 46 16 52 8 56 C18 58 26 54 32 46 C38 54 46 58 56 56 C48 52 42 46 40 38 C48 40 56 36 60 28 C52 24 42 18 32 8 Z" />
+        </svg>
+        <span class="dyk-title-text" data-t="dyk_title">Ali ste vedeli?</span>
+      </div>
+      <h4 data-t="dyk_green_title">Zelena prestolnica Evrope</h4>
+      <p data-t="dyk_green_text">Ljubljana je leta 2016 prejela naziv Zelena prestolnica Evrope zaradi izjemnega napredka pri zapiranju centra za promet in urejanju zelenih površin.</p>
+    </div>
+  </div>
 
   <!-- Footer -->
   <footer>
@@ -163,7 +146,6 @@
         <ul>
           <li><a href="getting-around.html" data-t="nav_getting_around">Prevoz</a></li>
           <li><a href="practical.html" data-t="nav_practical">Praktično</a></li>
-          <li><a href="about.html" data-t="nav_about">O vodniku</a></li>
         </ul>
       </div>
     </div>
@@ -176,6 +158,7 @@
   <script src="translations-sl.js"></script>
   <script src="translations-en.js"></script>
   <script src="translations-ka.js"></script>
+  <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
   <script src="script.js"></script>
 </body>
 </html>

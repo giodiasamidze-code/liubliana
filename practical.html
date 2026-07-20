@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Praktične informacije za potovanje v Ljubljano. Podrobnosti o vizumih, valuti, internetu, nujnih številkah in slovarčku.">
   <title>Praktične informacije | Zmajev Pot</title>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=theme_toggle_v4">
 </head>
 <body data-page="practical">
 
@@ -26,100 +26,104 @@
           <li><a href="getting-around.html" data-t="nav_getting_around">Prevoz</a></li>
           <li><a href="practical.html" class="active" data-t="nav_practical">Praktično</a></li>
           <li><a href="food-markets.html" data-t="nav_food_markets">Hrana & Življenje</a></li>
-          <li><a href="about.html" data-t="nav_about">O vodniku</a></li>
         </ul>
         <div class="lang-switcher">
           <button class="lang-btn active" data-lang="sl">SL</button>
           <button class="lang-btn" data-lang="en">EN</button>
           <button class="lang-btn" data-lang="ka">KA</button>
         </div>
+        <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle Night Mode">
+          <svg class="theme-icon moon-icon" viewBox="0 0 24 24"><path d="M12.3 22h-.1c-5.5 0-10-4.5-10-10 0-4.8 3.5-8.9 8.2-9.8.6-.1 1.2.3 1.3.9.1.6-.3 1.2-.9 1.3-3.7.8-6.4 4-6.4 7.9 0 4.4 3.6 8 8 8 3.9 0 7.1-2.6 7.9-6.4.1-.6.7-1 1.3-.9.6.1 1 .7.9 1.3-.9 4.7-5 8.2-9.8 8.2z"/></svg>
+          <svg class="theme-icon sun-icon" viewBox="0 0 24 24"><path d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1zM5.99 4.58c-.39-.39-1.03-.39-1.41 0s-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41L5.99 4.58zm12.37 12.37c-.39-.39-1.03-.39-1.41 0s-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41l-1.06-1.06zm1.06-10.96c.39-.39.39-1.03 0-1.41s-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06zM7.05 18.01c.39-.39.39-1.03 0-1.41s-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06z"/></svg>
+        </button>
       </nav>
     </div>
   </header>
 
   <!-- Hero Section -->
   <section class="hero">
+    <div id="hero-canvas-container"></div>
     <div class="container hero-content reveal">
       <h1 data-t="practical_hero_title">Praktične informacije za popotnike</h1>
       <p data-t="practical_hero_subtitle">Vse, kar morate vedeti pred prihodom in med bivanjem v Ljubljani. Od vizumov do osnovnih besed.</p>
     </div>
   </section>
 
-  <!-- Practical Info Grid -->
+  <!-- Practical Info Editorial Grid -->
   <section>
     <div class="container">
       
-      <!-- Atmospheric Top Photo -->
-      <div class="practical-hero-image-wrapper reveal" style="margin-bottom: 48px; border-radius: var(--border-radius-md); overflow: hidden; position: relative; height: 320px; box-shadow: var(--shadow-sm); border: 1px solid var(--color-stone);">
-        <img src="images/ljubljana-street.jpg" alt="Mestni trg v Ljubljani z zgodovinskimi stavbami in tlakovano ulico" data-t-alt="pr_street_alt" style="width: 100%; height: 100%; object-fit: cover;">
-        <div class="image-credit" style="position: absolute; bottom: 12px; right: 12px;">Photo: Tournasol7, Wikimedia Commons, CC BY 4.0</div>
+      <!-- Entry & Visas (Full Width Card) -->
+      <div class="editorial-hub-card reveal">
+        <div class="hub-header-area">
+          <div class="hub-icon-wrapper">
+            <svg class="anim-icon-visa" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+          </div>
+          <div class="hub-title-wrapper">
+            <div class="hub-divider"></div>
+            <span class="hub-label" data-t="pr_visa_label">Vstop in vizum</span>
+            <h2 class="hub-heading" data-t="pr_visa_title">Vstop in vizum</h2>
+          </div>
+        </div>
+        <div class="hub-body-area">
+          <p data-t="pr_visa_text">Slovenija je del schengenskega območja in Evropske unije...</p>
+        </div>
       </div>
 
-      <div class="practical-grid">
+      <!-- Two Column Editorial Layout -->
+      <div class="editorial-layout-two-col">
         
-        <!-- Column 1 -->
-        <div class="practical-column reveal">
-          
-          <!-- Card 1: Visa & Entry -->
-          <div class="practical-card">
-            <h3>
-              <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
-              <span data-t="pr_visa_title">Vstop in vizum</span>
-            </h3>
-            <p data-t="pr_visa_text">Slovenija je del schengenskega območja in Evropske unije...</p>
+        <!-- Left Column: Large Safety Card with Photo -->
+        <div class="editorial-card editorial-large-card reveal">
+          <div class="card-image-wrapper">
+            <img src="images/ljubljana-street.jpg" alt="Mestni trg v Ljubljani s tistimi zgodovinskimi zgradbami in tlakovanimi ulicami" data-t-alt="pr_street_alt">
+            <div class="image-credit">Photo: Tournasol7, Wikimedia Commons, CC BY 4.0</div>
           </div>
+          <div class="card-content-wrapper">
+            <div class="card-icon-wrapper">
+              <svg class="anim-icon-bell" viewBox="0 0 24 24"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5 1.5-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg>
+            </div>
+            <div class="card-divider"></div>
+            <span class="card-label" data-t="pr_safety_label">Varnost in bonton</span>
+            <h3 data-t="pr_safety_title">Varnost in bonton</h3>
+            <p data-t="pr_safety_text">Ljubljana velja za eno najvarnejših prestolnic na svetu...</p>
+          </div>
+        </div>
 
-          <!-- Card 2: Currency & Cash -->
-          <div class="practical-card">
-            <h3>
-              <svg viewBox="0 0 24 24"><path d="M21 18v1c0 1.1-.9 2-2 2H5c-1.11 0-2-.9-2-2V5c0-1.1.89-2 2-2h14c1.1 0 2 .9 2 2v1h-9c-1.11 0-2 .9-2 2v8c0 1.1.89 2 2 2h9zm-9-2h10V8H12v8zm4-2.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>
-              <span data-t="pr_currency_title">Valuta in plačila</span>
-            </h3>
+        <!-- Right Column: 2x2 Grid of smaller cards -->
+        <div class="editorial-grid-column">
+          
+          <!-- Card 1: Currency & Payments -->
+          <div class="editorial-card reveal">
+            <div class="card-icon-wrapper">
+              <svg class="anim-icon-wallet" viewBox="0 0 24 24"><path d="M21 18v1c0 1.1-.9 2-2 2H5c-1.11 0-2-.9-2-2V5c0-1.1.89-2 2-2h14c1.1 0 2 .9 2 2v1h-9c-1.11 0-2 .9-2 2v8c0 1.1.89 2 2 2h9zm-9-2h10V8H12v8zm4-2.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>
+            </div>
+            <div class="card-divider"></div>
+            <span class="card-label" data-t="pr_currency_label">Valuta in plačila</span>
+            <h3 data-t="pr_currency_title">Valuta in plačila</h3>
             <p data-t="pr_currency_text">Uradna valuta je evro (€). Brezgotovinsko plačevanje s karticami...</p>
           </div>
 
-          <!-- Card 3: SIM and Free Wi-Fi -->
-          <div class="practical-card">
-            <h3>
-              <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.53c-.26-.81-1-1.4-1.9-1.4h-1v-3c0-.55-.45-1-1-1h-6v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
-              <span data-t="pr_sim_title">Mobilni podatki in internet</span>
-            </h3>
+          <!-- Card 2: SIM and Free Wi-Fi -->
+          <div class="editorial-card reveal reveal-delay-1">
+            <div class="card-icon-wrapper">
+              <svg class="anim-icon-sim" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.53c-.26-.81-1-1.4-1.9-1.4h-1v-3c0-.55-.45-1-1-1h-6v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+            </div>
+            <div class="card-divider"></div>
+            <span class="card-label" data-t="pr_sim_label">Mobilni podatki in internet</span>
+            <h3 data-t="pr_sim_title">Mobilni podatki in internet</h3>
             <p data-t="pr_sim_text">Če ste državljan EU, velja evropska regulacija gostovanja...</p>
           </div>
 
-        </div>
-
-        <!-- Column 2 -->
-        <div class="practical-column reveal reveal-delay-1">
-          
-          <!-- Card 4: Safety & Etiquette -->
-          <div class="practical-card">
-            <h3>
-              <svg viewBox="0 0 24 24"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg>
-              <span data-t="pr_safety_title">Varnost in bonton</span>
-            </h3>
-            <p data-t="pr_safety_text">Ljubljana velja za eno najvarnejših prestolnic na svetu. Stopnja kriminala...</p>
-          </div>
-
-          <!-- Card 5: Emergency Numbers -->
-          <div class="practical-card">
-            <h3>
-              <svg viewBox="0 0 24 24"><path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56-.35-.12-.74-.03-1.01.24l-2.2 2.2c-2.83-1.44-5.15-3.75-6.59-6.59l2.2-2.21c.28-.26.36-.65.25-1C8.7 6.45 8.5 5.25 8.5 4.02 8.5 3.45 8.05 3 7.48 3H4.03C3.45 3 3 3.45 3 4.02 3 13.4 10.6 21 19.98 21c.57 0 1.02-.45 1.02-1.03v-3.59c0-.57-.45-1-1.02-1z"/></svg>
-              <span data-t="pr_emergency_title">Nujne številke</span>
-            </h3>
-            <p data-t="pr_emergency_text" data-t-html="true">В nujnih primerih uporabite naslednje številke...</p>
-          </div>
-
-          <!-- Woven Did You Know: City of Literature -->
-          <div class="dyk-callout">
-            <div class="dyk-header">
-              <svg viewBox="0 0 64 64">
-                <path d="M32 8 C22 18 12 24 4 28 C8 36 16 40 24 38 C22 46 16 52 8 56 C18 58 26 54 32 46 C38 54 46 58 56 56 C48 52 42 46 40 38 C48 40 56 36 60 28 C52 24 42 18 32 8 Z" />
-              </svg>
-              <span class="dyk-title-text" data-t="dyk_title">Ali ste vedeli?</span>
+          <!-- Card 3: Emergency Numbers -->
+          <div class="editorial-card span-2 reveal reveal-delay-2">
+            <div class="card-icon-wrapper">
+              <svg class="anim-icon-phone" viewBox="0 0 24 24"><path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56-.35-.12-.74-.03-1.01.24l-2.2 2.2c-2.83-1.44-5.15-3.75-6.59-6.59l2.2-2.21c.28-.26.36-.65.25-1C8.7 6.45 8.5 5.25 8.5 4.02 8.5 3.45 8.05 3 7.48 3H4.03C3.45 3 3 3.45 3 4.02 3 13.4 10.6 21 19.98 21c.57 0 1.02-.45 1.02-1.03v-3.59c0-.57-.45-1-1.02-1z"/></svg>
             </div>
-            <h4 data-t="dyk_title">UNESCO City of Literature</h4>
-            <p data-t="dyk_green_text">Ljubljana je ponosna nosilka naziva UNESCO mesto literature, kar odraža njeno bogato literarno dejavnost, številne knjižnice, založbe in festivalne dogodke.</p>
+            <div class="card-divider"></div>
+            <span class="card-label" data-t="pr_emergency_label">Nujne številke</span>
+            <h3 data-t="pr_emergency_title">Nujne številke</h3>
+            <p data-t="pr_emergency_text" data-t-html="true">V nujnih primerih uporabite naslednje številke...</p>
           </div>
 
         </div>
@@ -128,24 +132,19 @@
 
       <!-- Phrasebook Table Section -->
       <div class="phrasebook-section reveal">
-        <h2 data-t="pr_phrasebook_title">Mali jezikovni slovarček</h2>
-        <p data-t="pr_phrasebook_intro">Slovenci na splošno odlično govorijo angleško, vendar bodo domačini izjemno cenili...</p>
+        <div class="phrasebook-header-line"></div>
+        <span class="phrasebook-category-label" data-t="pr_phrasebook_label">JEZIK IN FRAZE</span>
+        <h2 data-t="pr_phrasebook_title" data-t-html>Mali <em>jezikovni</em> slovarček</h2>
+        <p class="phrasebook-intro" data-t="pr_phrasebook_intro">Slovenci na splošno odlično govorijo angleško, vendar bodo domačini izjemno cenili...</p>
         
         <div class="phrasebook-table-container">
           <table class="phrasebook-table">
-            <thead>
-              <tr>
-                <th data-t="col_slovenian">Slovensko</th>
-                <th data-t="col_english">Angleško</th>
-                <th data-t="col_georgian">Gruzijsko</th>
-                <th data-t="col_pronunciation">Izgovorjava</th>
-              </tr>
-            </thead>
             <tbody id="phrasebook-table-body">
               <!-- Dynamically populated by script.js -->
             </tbody>
           </table>
         </div>
+        <p class="phrasebook-footer" data-t="pr_phrasebook_footer">Slovenščina je južnoslovanski jezik — ko spoznate glasove, je fonetično dosledna.</p>
       </div>
 
     </div>
@@ -170,7 +169,6 @@
         <ul>
           <li><a href="getting-around.html" data-t="nav_getting_around">Prevoz</a></li>
           <li><a href="practical.html" data-t="nav_practical">Praktično</a></li>
-          <li><a href="about.html" data-t="nav_about">O vodniku</a></li>
         </ul>
       </div>
     </div>
@@ -183,6 +181,7 @@
   <script src="translations-sl.js"></script>
   <script src="translations-en.js"></script>
   <script src="translations-ka.js"></script>
+  <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
   <script src="script.js"></script>
 </body>
 </html>

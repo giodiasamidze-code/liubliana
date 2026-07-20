@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Kulinarični vodnik po Ljubljani. Spoznajte tradicionalno hrano, Osrednjo tržnico, Odprto kuhno, mestno življenje in parkiranje.">
   <title>Hrana, tržnice in življenje | Zmajev Pot</title>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=theme_toggle_v4">
 </head>
 <body data-page="food_markets">
 
@@ -25,20 +25,24 @@
           <li><a href="itineraries.html" data-t="nav_itineraries">Itinerarji</a></li>
           <li><a href="getting-around.html" data-t="nav_getting_around">Prevoz</a></li>
           <li><a href="practical.html" data-t="nav_practical">Praktično</a></li>
-          <li><a href="food-markets.html" class="active" data-t="nav_food_markets">Hrana & Življenje</a></li>
-          <li><a href="about.html" data-t="nav_about">O vodniku</a></li>
+          <li><a href="food-markets.html" class="active" data-t="nav_food_markets">Hrana &amp; Življenje</a></li>
         </ul>
         <div class="lang-switcher">
           <button class="lang-btn active" data-lang="sl">SL</button>
           <button class="lang-btn" data-lang="en">EN</button>
           <button class="lang-btn" data-lang="ka">KA</button>
         </div>
+        <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle Night Mode">
+          <svg class="theme-icon moon-icon" viewBox="0 0 24 24"><path d="M12.3 22h-.1c-5.5 0-10-4.5-10-10 0-4.8 3.5-8.9 8.2-9.8.6-.1 1.2.3 1.3.9.1.6-.3 1.2-.9 1.3-3.7.8-6.4 4-6.4 7.9 0 4.4 3.6 8 8 8 3.9 0 7.1-2.6 7.9-6.4.1-.6.7-1 1.3-.9.6.1 1 .7.9 1.3-.9 4.7-5 8.2-9.8 8.2z"/></svg>
+          <svg class="theme-icon sun-icon" viewBox="0 0 24 24"><path d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1zM5.99 4.58c-.39-.39-1.03-.39-1.41 0s-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41L5.99 4.58zm12.37 12.37c-.39-.39-1.03-.39-1.41 0s-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41l-1.06-1.06zm1.06-10.96c.39-.39.39-1.03 0-1.41s-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06zM7.05 18.01c.39-.39.39-1.03 0-1.41s-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06z"/></svg>
+        </button>
       </nav>
     </div>
   </header>
 
   <!-- Hero Section -->
   <section class="hero">
+    <div id="hero-canvas-container"></div>
     <div class="container hero-content reveal">
       <h1 data-t="food_hero_title">Hrana, tržnice in vsakdanji ritmi</h1>
       <p data-t="food_hero_subtitle">Spoznajte kulinarični karakter Ljubljane, kultne mestne tržnice in družabno življenje ob reki.</p>
@@ -48,88 +52,81 @@
   <!-- Food, Markets & Daily Life Content -->
   <section>
     <div class="container">
-      <div class="food-layout">
-        
-        <!-- Main Content Area -->
-        <div class="food-content reveal">
-          
-          <!-- Section 1: Traditional Cuisine -->
-          <div class="food-section-card">
-            <div class="card-image-wrapper">
-              <img src="images/slovenian-food.jpg" alt="Tradicionalna slovenska kranjska klobasa postrežena na krožniku" data-t-alt="fd_cuisine_alt">
-              <div class="image-credit">Photo: ModriDirkac, Wikimedia Commons, CC BY-SA 4.0</div>
-            </div>
-            <h3>
-              <svg viewBox="0 0 24 24"><path d="M11 9H9V2H7v7H5V2H3v7c0 2.12 1.66 3.84 3.75 3.97V22h2.5v-8.03C11.34 12.84 13 11.12 13 9V2h-2v7zm4-3v5h3v11h2V2c-2.76 0-5 2.24-5 4z"/></svg>
-              <span data-t="fd_cuisine_title">Kulinarični karakter</span>
-            </h3>
-            <p data-t="fd_cuisine_text">Slovenska kulinarika je fascinantna mešanica treh velikih vplivov...</p>
-          </div>
 
-          <!-- Section 2: Central Market and Open Kitchen -->
-          <div class="food-section-card">
-            <div class="card-image-wrapper">
-              <img src="images/central-market.jpg" alt="Plečnikove pokrite tržnice ob reki Ljubljanici" data-t-alt="lm_market_alt">
-              <div class="image-credit">Photo: domdomegg, Wikimedia Commons, CC BY 4.0</div>
-            </div>
-            <h3>
-              <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.53c-.26-.81-1-1.4-1.9-1.4h-1v-3c0-.55-.45-1-1-1h-6v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
-              <span data-t="fd_market_title">Centralna tržnica & Odprta kuhna</span>
-            </h3>
-            <p data-t="fd_market_text">Osrednja tržnica je srce mesta. Ob sobotah dopoldne se tu zberejo domačini...</p>
-          </div>
+      <!-- Cuisine (Large Featured Card) -->
+      <div class="food-hub-card reveal">
+        <div class="hub-image-wrapper">
+          <img src="images/slovenian-food.jpg" alt="Tradicionalna slovenska kranjska klobasa postrežena na krožniku" data-t-alt="fd_cuisine_alt">
+          <div class="image-credit">Photo: ModriDirkac, Wikimedia Commons, CC BY-SA 4.0</div>
+        </div>
+        <div class="hub-content-area">
+          <div class="hub-divider"></div>
+          <span class="hub-label" data-t="fd_cuisine_label">KULINARIKA</span>
+          <h2 class="hub-heading" data-t="fd_cuisine_title">Kulinarični karakter</h2>
+          <p data-t="fd_cuisine_text">Slovenska kulinarika je fascinantna mešanica treh velikih vplivov: alpskega (klobase, siri, močnate jedi), mediteranskega (oljčno olje, ribe, zelišča) in panonskega (golaži, gibanice, kisla repa in zelje). Ljubljana združuje te svetove na enem mestu. Tradicionalne gostilne ponujajo jedi, kot so kranjska klobasa, prekmurska gibanica, potica, štruklji (polnjeni zvitki iz testa) in jota (enolončnica s kislim zeljem in fižolom). Kulinarična tradicija temelji na lokalnih in sezonskih sestavinah, ki prihajajo iz neposredne okolice mesta.</p>
+        </div>
+      </div>
 
-          <!-- Section 3: Nightlife -->
-          <div class="food-section-card">
-            <div class="card-image-wrapper">
-              <img src="images/metelkova.jpg" alt="Ulična umetnost in grafiti v avtonomnem centru Metelkova" data-t-alt="lm_metelkova_alt">
-              <div class="image-credit">Photo: Rok, Wikimedia Commons, CC BY-SA 2.0</div>
-            </div>
-            <h3>
-              <svg viewBox="0 0 24 24"><path d="M21 10.7c-.13 0-.25.01-.38.04C19.81 7.23 16.22 4 12 4c-4.41 0-8 3.59-8 8 0 .34.02.68.06 1.01C1.72 13.9 0 16.24 0 19c0 3.86 3.14 7 7 7h13c3.86 0 7-3.14 7-7 0-3.91-3.22-7.07-7-7.3z"/></svg>
-              <span data-t="fd_nightlife_title">Nočno življenje in Metelkova</span>
-            </h3>
-            <p data-t="fd_nightlife_text">Nočno življenje v Ljubljani je sproščeno in se odvija predvsem ob nabrežjih...</p>
-          </div>
+      <!-- 2-Column card grid: Markets + Nightlife -->
+      <div class="food-grid-layout">
 
+        <!-- Card: Central Market & Open Kitchen -->
+        <div class="food-card reveal">
+          <div class="card-image-wrapper">
+            <img src="images/central-market.jpg" alt="Plečnikove pokrite tržnice ob reki Ljubljanici" data-t-alt="lm_market_alt">
+            <div class="image-credit">Photo: domdomegg, Wikimedia Commons, CC BY 4.0</div>
+          </div>
+          <div class="card-content-wrapper">
+            <div class="card-divider"></div>
+            <span class="card-label" data-t="fd_market_label">TRŽNICE</span>
+            <h3 data-t="fd_market_title">Centralna tržnica &amp; Odprta kuhna</h3>
+            <p data-t="fd_market_text">Osrednja tržnica je srce mesta. Ob sobotah dopoldne se tu zberejo domačini, da nakupijo svežo zelenjavo, sadje, sire in domače suhomesnate izdelke neposredno od lokalnih kmetov. Od zgodnje pomladi do pozne jeseni vsak petek na Pogačarjevem trgu zaživi Odprta kuhna – priljubljen kulinarični sejem na prostem. Priznane slovenske restavracije in kuharski mojstri na stojnicah pripravljajo jedi iz vsega sveta, kar ustvarja izjemno družabno vzdušje ob dišeči hrani in kozarcu lokalnega vina.</p>
+          </div>
         </div>
 
-        <!-- Sidebar / Context Cards -->
-        <div class="food-sidebar reveal reveal-delay-1">
-          
-          <!-- Card 4: Market Etiquette -->
-          <div class="food-section-card" style="margin-bottom: 32px;">
-            <h3 style="font-size: 1.3rem;">
-              <svg viewBox="0 0 24 24" style="width: 22px; height: 22px;"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
-              <span data-t="nav_food_markets">Bonton na tržnici</span>
-            </h3>
-            <p style="font-size: 0.9rem;" data-t="about_main_text">Bonton na tržnici narekuje spoštovanje lokalnih pridelovalcev. Cene so določene in barantanje ni običajno. S seboj prinesite vrečke za večkratno uporabo in podprite lokalno samooskrbo z nakupom sezonskih pridelkov.</p>
+        <!-- Card: Nightlife & Metelkova -->
+        <div class="food-card reveal reveal-delay-1">
+          <div class="card-image-wrapper">
+            <img src="images/metelkova.jpg" alt="Ulična umetnost in grafiti v avtonomnem centru Metelkova" data-t-alt="lm_metelkova_alt">
+            <div class="image-credit">Photo: Rok, Wikimedia Commons, CC BY-SA 2.0</div>
           </div>
-
-          <!-- Card 5: Parking Guide -->
-          <div class="food-section-card" style="margin-bottom: 32px;">
-            <h3 style="font-size: 1.3rem;">
-              <svg viewBox="0 0 24 24" style="width: 22px; height: 22px;"><path d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99z"/></svg>
-              <span data-t="fd_parking_title">Parkiranje v mestu</span>
-            </h3>
-            <p style="font-size: 0.9rem;" data-t="fd_parking_text">Ker je mestno jedro zaprto za promet, je parkiranje v centru prepovedano...</p>
+          <div class="card-content-wrapper">
+            <div class="card-divider"></div>
+            <span class="card-label" data-t="fd_nightlife_label">NOČNO ŽIVLJENJE</span>
+            <h3 data-t="fd_nightlife_title">Nočno življenje in Metelkova</h3>
+            <p data-t="fd_nightlife_text">Nočno življenje v Ljubljani je sproščeno in se odvija predvsem ob nabrežjih Ljubljanice, kjer se vrstijo priljubljeni bari in kavarne z živahnimi terasami. Za ljubitelje alternativne kulture, umetnosti in glasbe pa je nepogrešljiv obisk Avtonomnega kulturnega centra Metelkova mesto. Nekdanja vojašnica je danes barvit prostor ulične umetnosti, grafitov, galerij in klubov, kjer potekajo koncerti, predstavitve in družabni dogodki, ki privabljajo obiskovalce vseh generacij.</p>
           </div>
+        </div>
 
-          <!-- Woven Did You Know: Dragon Symbol -->
-          <div class="dyk-callout" style="border-radius: var(--border-radius-md); border-left: none; border-top: 5px solid var(--color-clay);">
-            <div class="dyk-header">
-              <svg viewBox="0 0 64 64">
-                <path d="M32 8 C22 18 12 24 4 28 C8 36 16 40 24 38 C22 46 16 52 8 56 C18 58 26 54 32 46 C38 54 46 58 56 56 C48 52 42 46 40 38 C48 40 56 36 60 28 C52 24 42 18 32 8 Z" />
-              </svg>
-              <span class="dyk-title-text" data-t="dyk_title">Ali ste vedeli?</span>
+        <!-- Card: Parking — full-width with icon left -->
+        <div class="food-card food-parking-card span-2 reveal reveal-delay-2">
+          <div class="parking-icon-area">
+            <div class="parking-icon-wrapper">
+              <svg class="anim-icon-car" viewBox="0 0 24 24"><path d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.5 16c-.83 0-1.5-.67-1.5-1.5S5.67 13 6.5 13s1.5.67 1.5 1.5S7.33 16 6.5 16zm11 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>
             </div>
-            <h4 data-t="dyk_dragon_title">Zmaj kot simbol mesta</h4>
-            <p data-t="dyk_dragon_text">Zmaj je uradni simbol Ljubljane in kraljuje na mestnem grbu ter na Zmajskem mostu. Simbolizira moč, pogum in veličino mesta.</p>
           </div>
-
+          <div class="parking-content-area">
+            <div class="card-divider"></div>
+            <span class="card-label" data-t="fd_parking_label">PARKIRANJE</span>
+            <h3 data-t="fd_parking_title">Parkiranje v mestu</h3>
+            <p data-t="fd_parking_text">Ker je mestno jedro zaprto za promet, je parkiranje v ožjem centru prepovedano. Najboljša možnost so parkirne hiše (npr. pod Kongresnim trgom) ali parkirišča tipa P+R (Park and Ride) na obrobju mesta (Dolgi most, Barje, Stožice). P+R sistem omogoča ugodno dnevno parkiranje in vključuje povratno vozovnico za mestni avtobus, s katerim hitro in enostavno dosežete center. Za plačilo parkiranja na ulicah potrebujete kartico Urbana ali mobilno aplikacijo Urbana, plačate pa lahko tudi z nekaterimi mobilnimi storitvami.</p>
+          </div>
         </div>
 
       </div>
+
+      <!-- Did You Know callout -->
+      <div class="dyk-callout reveal">
+        <div class="dyk-header">
+          <svg viewBox="0 0 64 64">
+            <path d="M32 8 C22 18 12 24 4 28 C8 36 16 40 24 38 C22 46 16 52 8 56 C18 58 26 54 32 46 C38 54 46 58 56 56 C48 52 42 46 40 38 C48 40 56 36 60 28 C52 24 42 18 32 8 Z" />
+          </svg>
+          <span class="dyk-title-text" data-t="dyk_title">Ali ste vedeli?</span>
+        </div>
+        <h4 data-t="dyk_dragon_title">Zmaj kot simbol mesta</h4>
+        <p data-t="dyk_dragon_text">Zmaj je uradni simbol Ljubljane in kraljuje na mestnem grbu ter na Zmajskem mostu. Simbolizira moč, pogum in veličino mesta.</p>
+      </div>
+
     </div>
   </section>
 
@@ -152,7 +149,6 @@
         <ul>
           <li><a href="getting-around.html" data-t="nav_getting_around">Prevoz</a></li>
           <li><a href="practical.html" data-t="nav_practical">Praktično</a></li>
-          <li><a href="about.html" data-t="nav_about">O vodniku</a></li>
         </ul>
       </div>
     </div>
@@ -165,6 +161,7 @@
   <script src="translations-sl.js"></script>
   <script src="translations-en.js"></script>
   <script src="translations-ka.js"></script>
+  <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
