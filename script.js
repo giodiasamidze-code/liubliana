@@ -30,6 +30,10 @@ document.addEventListener('DOMContentLoaded', () => {
       document.body.classList.toggle('night-mode');
       const isNight = document.body.classList.contains('night-mode');
       localStorage.setItem('theme', isNight ? 'night' : 'day');
+      // Redraw map route so colour updates immediately
+      if (typeof leafletMap !== 'undefined' && leafletMap) {
+        updateItineraryMap(activeItineraryRoute);
+      }
     });
   }
 
@@ -293,10 +297,11 @@ document.addEventListener('DOMContentLoaded', () => {
         .addTo(markersLayer);
     });
 
+    // Vivid terracotta route — visible on both light and dimmed-dark tiles
     const routeLine = L.polyline(pathCoords, {
       color: '#d07052',
-      weight: 4,
-      opacity: 0.85,
+      weight: 5,
+      opacity: 0.95,
       dashArray: '8, 6'
     }).addTo(polylineLayer);
 
